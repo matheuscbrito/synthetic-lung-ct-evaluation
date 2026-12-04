@@ -147,12 +147,18 @@ def test_addons_follow_sources(client, tmp_path, monkeypatch):
     lab.mkdir()
     monkeypatch.setattr(optimizers, "RESULTS_DIR", results)
     monkeypatch.setattr(notebook, "LAB_DIR", lab)
-    assert _schema(client)["addons"] == {"optimizers": False, "experiments": False}
+    assert _schema(client)["addons"] == {"optimizers": False, "experiments": False, "spread_axis": "noise"}
     (results / "gpbo-log.jsonl").write_text("{}\n", encoding="utf-8")
     (lab / notebook.CADERNO).write_text("# caderno\n", encoding="utf-8")
-    assert _schema(client)["addons"] == {"optimizers": True, "experiments": True}
+    assert _schema(client)["addons"] == {"optimizers": True, "experiments": True, "spread_axis": "noise"}
     monkeypatch.setattr(optimizers, "RESULTS_DIR", tmp_path / "missing")
     assert _schema(client)["addons"]["optimizers"] is False
+
+
+def test_spread_axes(client):
+    assert client.get("/api/spread", params={"axis": "nope"}).status_code == 400
+    body = client.get("/api/spread", params={"axis": "texture"}).json()
+    assert body == {"axis": "texture", "curves": None}
 
 
 def test_schema_without_history(tmp_path):

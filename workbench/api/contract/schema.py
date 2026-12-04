@@ -23,7 +23,7 @@ from frameworks.texture_evaluator.visual import MAP_LAYERS, TECHNIQUE_FIGURES
 from workbench.api import board, calibration, data, notebook, optimizers, reasons
 from workbench.api import datasets as ds
 from workbench.api.contract import AXES, DATASET_LABEL
-from workbench.api.contract import bench
+from workbench.api.contract import bench, spread
 from workbench.api.data import NotFound
 
 STATUSES = [
@@ -272,7 +272,9 @@ def addons() -> dict:
     has_runs = results.is_dir() and any(
         (results / f"{prefix}-log.jsonl").is_file() or (results / f"{prefix}-resumo.json").is_file()
         for _, _, prefix in optimizers.METHODS)
-    return {"optimizers": has_runs, "experiments": (Path(notebook.LAB_DIR) / notebook.CADERNO).is_file()}
+    return {"optimizers": has_runs, "experiments": (Path(notebook.LAB_DIR) / notebook.CADERNO).is_file(),
+            # aba Distribution: o eixo aberto por padrão é o que tem curvas por frequência (/api/spread)
+            "spread_axis": spread.CURVE_AXIS}
 
 
 def _reference_slices(cfg: dict, history: dict) -> list[dict]:
