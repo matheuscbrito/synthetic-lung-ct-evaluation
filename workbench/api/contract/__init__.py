@@ -7,7 +7,7 @@ from importlib import import_module
 
 AXES = [("texture", "Texture"), ("brightness", "Brightness"), ("noise", "Noise")]
 DATASET_LABEL = {"same anatomy": "Same anatomy", "mask only": "Mask only"}
-ROUTER_MODULES = ("schema", "items", "versions", "inspect", "bench", "runs", "experiments")
+ROUTER_MODULES = ("schema", "items", "versions", "inspect", "bench", "runs", "experiments", "spread")
 
 
 def include(app, datasets: dict) -> None:
