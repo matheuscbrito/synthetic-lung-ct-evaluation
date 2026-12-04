@@ -39,7 +39,7 @@ histórico; as rotas que precisam de versões avaliadas respondem 404. `/api/run
   descoberta e adição de execuções, edição do rótulo, remoção com confirmação e recálculo.
 
 As rotas do navegador usam hash, por exemplo `#/dataset/overview`,
-`#/generators/bench`, `#/generators/runs`, `#/generators/exp` e `#/versions/overview`.
+`#/generators/bench`, `#/generators/spread`, `#/generators/runs`, `#/generators/exp` e `#/versions/overview`.
 Os parâmetros preservam dataset, versão, linha de base, eixo e itens selecionados.
 Sem histórico aparece a ação Evaluate; histórico desatualizado oferece Recalculate.
 O produto não possui chat, seletor de modelo nem execução de agente LLM. O laboratório é
@@ -66,6 +66,7 @@ Os formatos completos estão no documento do contrato.
 | `/api/inspect/{key}.png` | PNG do inspetor de imagem, com os mesmos parâmetros e opções |
 | `/api/board?dataset=&baseline=` | Benchmark: `n_items`, `baseline`, `versions` com contagens, scores, comparações e testes de coorte |
 | `/api/transitions?dataset=&before=&after=&axis=` | Transições dos itens comuns no eixo selecionado |
+| `/api/spread?dataset=&axis=` | Distribution: curvas por frequência (sintética ÷ original) de todos os itens e versões no eixo com espectro (`addons.spread_axis`); `curves: null` nos demais eixos. Em cache enquanto o histórico não muda |
 | `/api/runs` | Fontes, objetivo, parâmetros variáveis e runs de otimizadores |
 | `/api/experiments` | Experimentos, linhagem, escores, tabelas e seções de `CADERNO.md`; 404 se ausente, 422 se ilegível |
 | `/api/versions?dataset=` | `name`, `label`, `is_reference`, `added`, `mode_label`, `n_items`, `n_common`, `warnings`, `provenance` |
