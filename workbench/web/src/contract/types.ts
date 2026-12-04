@@ -120,6 +120,8 @@ export interface CohortTestDesc {
 export interface Addons {
   optimizers: boolean;
   experiments: boolean;
+  /** Axis opened first in Generators › Distribution (the one with per-frequency curves); absent hides nothing. */
+  spread_axis?: string | null;
 }
 
 export interface Schema {
@@ -438,4 +440,36 @@ export interface VersionInfo {
 export interface DetectedRun {
   name: string;
   folder: string;
+}
+
+// ---------------------------------------------------------------- distribution across versions
+
+export interface SpreadItemCurve {
+  id: string;
+  y: (number | null)[];
+}
+
+export interface SpreadSeries {
+  version: string;
+  label: string;
+  n: number;
+  p25: (number | null)[];
+  median: (number | null)[];
+  p75: (number | null)[];
+  items: SpreadItemCurve[];
+}
+
+export interface SpreadCurves {
+  title: string;
+  hint: string;
+  x: { label: string; values: number[] };
+  y: { label: string; scale: "log" | "linear"; ticks: number[]; min: number; max: number; reference: number };
+  shade: { from: number; to: number; label: string }[];
+  markers: { x: number; label: string }[];
+  series: SpreadSeries[];
+}
+
+export interface SpreadPayload {
+  axis: string;
+  curves: SpreadCurves | null;
 }

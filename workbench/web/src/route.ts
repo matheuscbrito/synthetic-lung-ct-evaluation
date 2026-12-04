@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 // Seções e abas do workbench: a rota é #/<seção>/<aba>?…; ids com espaço e ponto passam por URLSearchParams.
 export type Section = "dataset" | "generators" | "versions";
-export type Tab = "overview" | "item" | "compare" | "bench" | "runs" | "exp";
+export type Tab = "overview" | "item" | "compare" | "bench" | "spread" | "runs" | "exp";
 
 export type Route = {
   section: Section;
@@ -21,7 +21,7 @@ export type Route = {
 };
 
 const SECTIONS: Section[] = ["dataset", "generators", "versions"];
-const TABS: Tab[] = ["overview", "item", "compare", "bench", "runs", "exp"];
+const TABS: Tab[] = ["overview", "item", "compare", "bench", "spread", "runs", "exp"];
 const DEFAULT: Route = { section: "dataset", tab: "overview" };
 
 const SCALARS = ["dataset", "version", "baseline", "item", "axis", "sort", "view", "exp", "run"] as const;
