@@ -56,16 +56,17 @@ test("filterTransitions: all = changed only; improved, worsened and became-appro
   expect(filterTransitions(t, "all").every(x => x.change !== "same")).toBe(true);
 });
 
-test("generatorTabs: Benchmark always; Optimizers and Notebook from addons", () => {
+test("generatorTabs: Benchmark and Distribution always; Optimizers and Notebook from addons", () => {
   expect(generatorTabs({ optimizers: true, experiments: true }).map(t => t.label)).toEqual([
     "Benchmark",
+    "Distribution",
     "Optimizers",
     "Notebook",
   ]);
   expect(generatorTabs(stressBundle.schema.addons).map(t => t.value)).toEqual(
-    ["bench", "runs", "exp"].filter(k => k === "bench" || (k === "runs" ? stressBundle.schema.addons.optimizers : stressBundle.schema.addons.experiments)),
+    ["bench", "spread", "runs", "exp"].filter(k => k === "bench" || k === "spread" || (k === "runs" ? stressBundle.schema.addons.optimizers : stressBundle.schema.addons.experiments)),
   );
-  expect(generatorTabs({ optimizers: false, experiments: false }).map(t => t.value)).toEqual(["bench"]);
+  expect(generatorTabs({ optimizers: false, experiments: false }).map(t => t.value)).toEqual(["bench", "spread"]);
 });
 
 test("defaultCurrent: route version when valid and not the baseline, else newest non-reference non-baseline", () => {

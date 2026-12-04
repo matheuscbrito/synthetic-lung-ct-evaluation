@@ -66,7 +66,7 @@ test("stress (2 axes): two axis columns with chips, no cohort row, no dataset sw
   expect(host.querySelectorAll(".gb-cnt").length).toBeGreaterThan(0);
   expect(host.querySelector('[aria-label="Dataset"]')).toBeNull();
   const tabs = Array.from(host.querySelectorAll('[aria-label="Generators pages"] button')).map(b => b.textContent);
-  expect(tabs).toEqual(["Benchmark", "Optimizers"]);
+  expect(tabs).toEqual(["Benchmark", "Distribution", "Optimizers"]);
   // versions shown only by label
   expect(host.querySelector(".gb-table")?.textContent).not.toContain(p.board.versions[1].name);
 });

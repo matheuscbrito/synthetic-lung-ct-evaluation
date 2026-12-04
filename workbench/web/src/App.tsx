@@ -8,6 +8,7 @@ import { DatasetOverview } from "./dataset/Overview";
 import { GeneratorBenchmark } from "./generators/Benchmark";
 import { GeneratorNotebook } from "./generators/Notebook";
 import { GeneratorOptimizers } from "./generators/Optimizers";
+import { GeneratorSpread } from "./generators/Spread";
 import { useRoute, type Route, type Section } from "./route";
 import { Shell } from "./shell/Shell";
 import { Rail } from "./shell/Rail";
@@ -97,6 +98,8 @@ function Gate({ status, route, onRoute, onChanged }: GateProps) {
         <CompareView schema={schema.data} route={route} onRoute={onRoute} />
       ) : route.section === "generators" && route.tab === "runs" ? (
         <GeneratorOptimizers schema={schema.data} route={route} onRoute={onRoute} />
+      ) : route.section === "generators" && route.tab === "spread" ? (
+        <GeneratorSpread schema={schema.data} route={route} onRoute={onRoute} />
       ) : route.section === "generators" && route.tab === "exp" ? (
         <GeneratorNotebook schema={schema.data} route={route} onRoute={onRoute} />
       ) : route.section === "generators" ? (

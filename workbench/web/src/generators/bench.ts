@@ -3,12 +3,13 @@
 import type { Addons, BoardVersion, GainResult, Schema, StatusKey, Tone, Transition, VsBaseline } from "../contract/types";
 import type { Tab } from "../route";
 
-export type GeneratorTab = Extract<Tab, "bench" | "runs" | "exp">;
+export type GeneratorTab = Extract<Tab, "bench" | "spread" | "runs" | "exp">;
 
-/** Generators tabs: Benchmark always; Optimizers and Notebook only when `addons` says so. */
+/** Generators tabs: Benchmark and Distribution always; Optimizers and Notebook only when `addons` says so. */
 export function generatorTabs(addons: Addons): { value: GeneratorTab; label: string }[] {
   return [
     { value: "bench" as const, label: "Benchmark" },
+    { value: "spread" as const, label: "Distribution" },
     ...(addons.optimizers ? [{ value: "runs" as const, label: "Optimizers" }] : []),
     ...(addons.experiments ? [{ value: "exp" as const, label: "Notebook" }] : []),
   ];
