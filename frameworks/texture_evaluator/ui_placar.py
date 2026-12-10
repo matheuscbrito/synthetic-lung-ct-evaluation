@@ -28,7 +28,10 @@ from frameworks.texture_evaluator.glcm.src import quantize
 from frameworks.texture_evaluator.regional import MASK_ONLY, PAIR_MIN_CORRELATION
 from frameworks.texture_evaluator.run_mvp import context_from_dict
 from frameworks.texture_evaluator.visual import MAP_LAYERS, TECHNIQUE_FIGURES, map_figure, technique_figure
-from frameworks.noise_evaluator.integration import AIR_LABEL, AIR_LIMITS, NOISE_READINGS, NPS_METRICS, air_mask, measure_nps, natural_noise_sigma, noise_reason, noise_statuses, noise_verdict
+from frameworks.noise_evaluator.integration import AIR_LIMITS, air_mask, natural_noise_sigma
+from frameworks.noise_signature.criterio_nps import (AIR_LABEL, BAND as NPS_BAND, LOW as NPS_LOW, NOISE_READINGS, NPS_METRICS, _tiles as nps_tiles,
+                                                     measure_image as nps_measure_image, noise_reason, noise_statuses, noise_verdict,
+                                                     pair_regions as nps_pair_regions, radial_profile as nps_radial)
 
 
 # Atalhos de navegação; cada dataset mantém histórico e calibração próprios.
@@ -408,9 +411,9 @@ def version_triptych_png(history_dir: str, stamp: float, case_id: str, baseline:
     return png(fig, "#050607")
 
 
-@st.cache_data(show_spinner="Calculando a flutuação local e o NPS...")
+@st.cache_data(show_spinner="Calculando o NPS do tecido mole...")
 def nps_case_png(history_dir: str, stamp: float, case_id: str, baseline: str, version: str) -> bytes:
-    """ROIs e flutuação local do NPS (linhas 1 e 2) e ar fora do corpo (linha 3) nas três imagens."""
+    """Onde o NPS mede (tecido mole), o ruído de um bloco nas três imagens, a curva do NPS e o ar fora do corpo."""
     history = load_history(Path(history_dir))
     entries = {item["name"]: item for item in history["versions"]}
     before, after = load_case(entries[baseline], case_id), load_case(entries[version], case_id)
@@ -419,53 +422,55 @@ def nps_case_png(history_dir: str, stamp: float, case_id: str, baseline: str, ve
     sigma = natural_noise_sigma(before.original, before.lung_mask)
     if not np.isfinite(sigma):
         sigma = fallback_sigma
-    rois = None
-    try:
-        rois, real = measure_nps(before.original, before.lung_mask)
-        _, old = measure_nps(before.synthetic, before.lung_mask, rois)
-        _, new = measure_nps(after.synthetic, after.lung_mask, rois)
-    except ValueError:
-        rois = None
-    if rois is None:
-        # sem NPS no pulmão, a figura mostra só o ar, em tamanho grande
+    region, _, shared = nps_pair_regions(before.original, before.synthetic, before.lung_mask)
+    measures = [nps_measure_image(image, nps_pair_regions(before.original, image, before.lung_mask)[1 if index else 0])
+                for index, image in enumerate((before.original, before.synthetic, after.synthetic))]
+    measured = all("num" in item for item in measures)
+    if not measured:
         fig = plt.figure(figsize=(15, 6.2), facecolor="white")
         grid = fig.add_gridspec(1, 3, wspace=.08)
         air_row = 0
-        fig.text(.5, .9, "Pulmão pequeno demais para o NPS (não cabem 4 regiões de 32 × 32 px sem sobreposição): só o teste do ar foi medido.",
+        fig.text(.5, .9, "Tecido mole insuficiente para o NPS (menos de 3 blocos de 64 px com tecido): só o teste do ar foi medido.",
                  ha="center", fontsize=11, color="#4b5563")
     else:
         fig = plt.figure(figsize=(15, 11), facecolor="white")
         grid = fig.add_gridspec(3, 4, height_ratios=[1, 1.05, .95], width_ratios=[1, 1, 1, 1.35], hspace=.3, wspace=.16)
         air_row = 2
-        chosen = 0
-        patches = (real.residual_patches[chosen], old.residual_patches[chosen], new.residual_patches[chosen])
-        vmax = max(float(np.percentile(np.abs(patch), 99)) for patch in patches)
+        tiles = nps_tiles(before.original, region)
+        y, x = max(tiles, key=lambda t: region[t[0]:t[0] + 64, t[1]:t[1] + 64].sum())
         overview = fig.add_subplot(grid[0, 0])
         overview.imshow(before.original, cmap="gray", interpolation="nearest")
-        for index, roi in enumerate(rois):
-            color, width = ("#f59e0b", 2.4) if index == chosen else ("#64b5a7", .7)
-            overview.add_patch(plt.Rectangle((roi.x, roi.y), roi.size, roi.size, fill=False, ec=color, lw=width, alpha=.95 if index == chosen else .45))
-        overview.set_title("Onde o NPS mede", fontweight="bold")
+        overview.imshow(np.ma.masked_where(~region, region), cmap="autumn", alpha=.45, interpolation="nearest")
+        overview.add_patch(plt.Rectangle((x, y), 64, 64, fill=False, ec="#f59e0b", lw=2.4))
+        overview.set_title("Onde o NPS mede (tecido mole)", fontweight="bold")
         overview.axis("off")
+        patches = []
+        for image in (before.original, before.synthetic, after.synthetic):
+            block = np.asarray(image[y:y + 64, x:x + 64], float)
+            inside = region[y:y + 64, x:x + 64]
+            patches.append(np.where(inside, block - np.mean(block[inside]), np.nan))
+        vmax = max(float(np.nanpercentile(np.abs(patch), 99)) for patch in patches)
         for axis, patch, title in zip((fig.add_subplot(grid[0, 1]), fig.add_subplot(grid[0, 2]), fig.add_subplot(grid[0, 3])), patches,
                                       ("Flutuação · original", f"Flutuação · {baseline}", f"Flutuação · {version}")):
             axis.imshow(patch, cmap="coolwarm", vmin=-vmax, vmax=vmax, interpolation="nearest")
             axis.set_title(title, fontweight="bold")
             axis.set_xticks([]); axis.set_yticks([])
         curve = fig.add_subplot(grid[1, :])
-        for result, label, color in ((real, "original", "#242a35"), (old, baseline, "#c45a35"), (new, version, "#157a72")):
-            power = result.radial_power / max(float(result.radial_power.sum()), np.finfo(float).eps)
-            x = result.frequencies / result.features["nyquist_frequency"]
-            curve.plot(x, power, lw=2.4, label=label, color=color)
-        curve.axvspan(0, .25, color="#e2b55d", alpha=.14, label="padrões largos")
-        curve.axvspan(.60, 1, color="#5da6a0", alpha=.12, label="grão fino")
-        curve.set_xlabel("tamanho do padrão no ruído  ·  largo  ←  frequência  →  fino")
-        curve.set_ylabel("parcela da quantidade de ruído")
-        curve.set_xlim(0, 1); curve.grid(alpha=.16)
+        for item, label, color in zip(measures, ("original", baseline, version), ("#242a35", "#c45a35", "#157a72")):
+            freqs, profile = nps_radial(item["num"].sum(0), item["den"].sum(0))
+            keep = freqs >= NPS_LOW - 1e-9
+            curve.semilogy(freqs[keep], profile[keep], lw=2.4, label=label, color=color)
+        curve.axvspan(NPS_LOW, NPS_BAND, color="#e2b55d", alpha=.16, label="padrões largos (mistura anatomia)")
+        curve.axvspan(NPS_BAND, .5, color="#5da6a0", alpha=.08, label="faixa do ruído (quantidade e grão)")
+        curve.set_xlabel("tamanho do padrão no ruído  ·  largo  ←  frequência (ciclos/pixel)  →  fino")
+        curve.set_ylabel("NPS (escala log)")
+        curve.set_xlim(NPS_LOW, .5); curve.grid(alpha=.16, which="both")
         curve.legend(frameon=False, ncol=5, loc="upper center")
-        fig.text(.5, .015, "Vermelho = acima da tendência local · azul = abaixo · a cor não significa bom ou ruim", ha="center", fontsize=10, color="#4b5563")
+        where = "nos mesmos pixels nas três imagens" if shared else "cada imagem na própria região de tecido mole"
+        fig.text(.5, .015, f"NPS pela autocovariância com máscara ({where}) · vermelho = acima da média local, azul = abaixo; a cor não é bom nem ruim",
+                 ha="center", fontsize=10, color="#4b5563")
     # o ajuste vem antes da barra de cores; depois dele a barra ficaria por cima do último painel
-    fig.subplots_adjust(left=.055, right=.985, top=.86 if rois is None else .94, bottom=.07)
+    fig.subplots_adjust(left=.055, right=.985, top=.94 if measured else .86, bottom=.07)
     panels = (("original", before.original), (baseline, before.synthetic), (version, after.synthetic))
     if air.mean() >= 0.02:
         air_axes, images = [], []
@@ -774,7 +779,7 @@ def verdict_matrix(rows: list[dict], mode: str = "textura", case_order: list[str
         combined, techniques, statuses_of, verdict_of = "Ruído (combinado)", list(NOISE_READINGS.values()), noise_statuses, noise_verdict
         metric_by_label = {label: key for key, label in NOISE_READINGS.items()}
         reason_of = lambda row, technique: noise_reason(row, metric_by_label[technique])
-        combined_reason = lambda row: "A pior das cinco leituras decide: quatro medem o ruído dentro do pulmão e uma procura manchas inventadas no ar fora do corpo."
+        combined_reason = lambda row: "A pior das quatro leituras decide: três medem o NPS do ruído no tecido mole e uma procura manchas inventadas no ar fora do corpo."
     else:
         combined, techniques, statuses_of, verdict_of = "Textura (combinado)", TECHNIQUES, technique_statuses, texture_status
         reason_of, combined_reason = (lambda row, technique: technique_reason(row, technique) or "dentro da faixa"), (lambda row: texture_decision(row)[1])
@@ -888,9 +893,8 @@ def metrics_table(rows: list[dict], mode: str) -> pd.DataFrame:
             "quantidade (IQR)": number_or_nan(row, "nps_quantity_z"),
             "tamanho do grão (IQR)": number_or_nan(row, "nps_grain_z"),
             "padrões largos (IQR)": number_or_nan(row, "nps_low_band_z"),
-            "grão fino (IQR)": number_or_nan(row, "nps_high_band_z"),
             "manchas no ar (% do ar)": number_or_nan(row, "nps_air_synthetic"),
-            "ROIs usadas": number_or_nan(row, "nps_roi_count"),
+            "blocos de 64 px": number_or_nan(row, "nps_tiles"),
         } for row in rows]
     else:
         data = [{"case_id": row["case_id"], "corte": case_name(row["case_id"]), "leitura de textura": texture_decision(row)[0],
@@ -931,24 +935,25 @@ def show_method_cards(mode: str, reference: dict):
         st.markdown("#### Como ler o ruído")
         st.write("**Ruído aqui é o sobe-e-desce dos pixels que não é anatomia.** Ele é medido de duas formas, e a pior leitura decide o corte.")
         st.markdown("""
-- **(a) NPS no pulmão.** Em pequenas regiões de 32 × 32 px, as mais lisas do pulmão, mede a quantidade do sobe-e-desce (a força) e o tamanho do grão (padrões largos ou grão fino). A régua é a variação das CTs reais, em IQR, como antes.
-- **(b) Manchas no ar.** O ar fora do corpo na CT original é perfeitamente liso. Qualquer mancha ali na sintética foi inventada pelo gerador. Cada CT é comparada com o próprio ruído: o teste mede o ruído natural dessa CT no tecido mole homogêneo e conta a % do ar com desvio maior que 3 vezes esse ruído (o ruído natural sozinho passa disso em só 0,3% dos pixels). Até 0,5% é aprovada; até 2%, revisão; acima, reprovada. Esses limites são regra de política (as CTs reais têm 0%), não limite clínico.
-- **Incerteza da medida.** Cada leitura do pulmão vem com uma margem de erro calculada pelas próprias regiões medidas (bootstrap). Só conta como diferença quando passa da régua *e* a margem de erro não inclui zero; senão o corte não é penalizado por algo que pode ser só oscilação.
-- **Por que medir nas mesmas regiões.** O NPS do pulmão mistura um pouco de anatomia fina: se a mesma CT fosse medida em regiões diferentes, a leitura mudaria quase tanto quanto mudar de paciente. Por isso a sintética é sempre medida exatamente nas mesmas regiões da original. Assim a anatomia se cancela e a margem de erro de cada corte fica pequena (tipicamente 0,3 a 1 IQR); as diferenças que passam da régua com margem longe de zero são reais.
-- **Pulmão pequeno.** Se não cabem 4 regiões sem sobreposição, o pulmão fica inconclusivo. Nesse caso o ar ainda pode reprovar, mas o corte nunca sai aprovado: vai no mínimo para revisão, porque o pulmão não foi medido.
+- **(a) NPS no tecido mole.** O ruído do tomógrafo é medido onde não há estrutura: no tecido mole homogêneo fora do pulmão (no pulmão a textura do parênquima se confunde com ruído). O NPS sai da autocovariância calculada só com os pixels dessa região, em blocos de 64 px, então a região não precisa caber num quadrado. Três leituras: **quantidade** (força do ruído), **tamanho do grão** (fino ou grosso) e **padrões largos** (energia abaixo de 0,125 ciclos/pixel, que mistura ruído largo e anatomia).
+- **Mesmos pixels.** Original e sintética são medidas nos mesmos pixels (a parte de tecido mole comum às duas). Nenhuma imagem escolhe a região pelo próprio ruído; isso favoreceria a que escolhe.
+- **A régua.** A diferença sintética − original é dividida pela diferença típica entre **cortes vizinhos da mesma série real** (a mesma máquina). A variação entre CTs reais quaisquer não serve: as CTs têm doses diferentes, e com ela a quantidade de ruído só seria apontada se mudasse mais de 2,5×.
+- **(b) Manchas no ar.** O ar fora do corpo na CT original é perfeitamente liso. Qualquer mancha ali na sintética foi inventada pelo gerador. Conta a % do ar com desvio maior que 3 vezes o ruído natural da CT. Até 0,5% é aprovada; até 2%, revisão; acima, reprovada (regra de política; as CTs reais têm 0%).
+- **Incerteza da medida.** Cada leitura do NPS vem com uma margem de erro (bootstrap dos blocos). Só conta como diferença quando passa da régua *e* a margem de erro não inclui zero.
+- **Pouco tecido mole.** Com menos de 3 blocos o NPS fica inconclusivo e o corte nunca sai aprovado: vai no mínimo para revisão.
 """)
         approved, review, rejected = st.columns(3)
-        approved.success("**Próximo da original**\n\nDiferença até 1 IQR no pulmão; ar até 0,5% com manchas > 3× ruído natural.", icon=":material/check_circle:")
-        review.warning("**Revisar**\n\nEntre 1 e 2 IQR no pulmão; ar entre 0,5% e 2% com manchas > 3× ruído natural.", icon=":material/visibility:")
-        rejected.error("**Distante**\n\nPassou de 2 IQR no pulmão; ar acima de 2% com manchas > 3× ruído natural.", icon=":material/cancel:")
-        st.caption("IQR é a faixa central de variação encontrada nas CTs reais. A pior das cinco leituras define o resultado do corte.")
+        approved.success("**Próximo da original**\n\nNPS até 1 IQR da original; ar até 0,5% com manchas > 3× ruído natural.", icon=":material/check_circle:")
+        review.warning("**Revisar**\n\nNPS entre 1 e 2 IQR; ar entre 0,5% e 2% com manchas > 3× ruído natural.", icon=":material/visibility:")
+        rejected.error("**Distante**\n\nNPS passou de 2 IQR; ar acima de 2% com manchas > 3× ruído natural.", icon=":material/cancel:")
+        st.caption("IQR aqui é a diferença típica entre cortes vizinhos da mesma série real. A pior das quatro leituras define o resultado do corte.")
         with st.expander("Quantidade, tamanho do grão e cores — sem jargão", expanded=True):
             st.markdown("""
 - **Flutuação local** é o sobe-e-desce dos pixels em torno do brilho esperado daquela pequena região. Cor mais intensa significa desvio maior.
 - **Vermelho** significa pixel acima da tendência local; **azul**, abaixo. Vermelho não é ruim e azul não é bom: o NPS usa os dois como os dois lados da mesma oscilação.
 - **Quantidade de ruído** mede a força total desse sobe-e-desce. Mais quantidade deixa o mapa mais intenso, mas não diz se o grão é fino ou grosso.
 - **Tamanho do grão** mede a largura dos padrões. Manchas pequenas alternando rápido indicam grão fino; áreas largas indicam grão grosso.
-- **Distribuição** diz onde a quantidade está concentrada: em padrões largos, intermediários ou finos. O resultado ideal não é zero ruído; é uma distribuição próxima à CT original.
+- **Padrões largos** dizem quanta energia está em variações largas. O resultado ideal não é zero ruído; é um ruído parecido com o da CT original.
 """)
     else:
         st.markdown("#### Como ler a textura")
@@ -1144,8 +1149,8 @@ if history is None:
             st.error(str(error))
     st.stop()
 
-if any(key not in history["calibration"] for key in ("nex_reference", "wavelet_iqr", "glcm_iqr", "ll_iqr", "nps_reference")) or any(key not in history["calibration"].get("nps_reference", {}) for key in ("air_tone", "air_fallback_sigma")):
-    st.warning("Este histórico ainda não tem todas as métricas atuais, incluindo o NPS. Recalcule as versões para aplicar a mesma régua real a todos os resultados.")
+if any(key not in history["calibration"] for key in ("nex_reference", "wavelet_iqr", "glcm_iqr", "ll_iqr", "nps_reference")) or any(key not in history["calibration"].get("nps_reference", {}) for key in ("method", "air_fallback_sigma")):
+    st.warning("Este histórico ainda não tem todas as métricas atuais, incluindo o NPS do tecido mole. Recalcule as versões para aplicar a mesma régua real a todos os resultados.")
     if st.button("Recalcular versões", type="primary"):
         with st.spinner("Recalculando brilho, textura e ruído NPS..."):
             st.success(refresh_history(history_dir))
@@ -1478,13 +1483,10 @@ elif mode == "ruido":
         explanation = {
             "quantity": "Positivo = flutuação mais forte; negativo = mais fraca.",
             "grain": "Positivo = grão mais fino; negativo = mais largo.",
-            "low_band": "Positivo = mais quantidade concentrada em padrões largos.",
-            "high_band": "Positivo = mais quantidade concentrada em grão fino.",
+            "low_band": "Positivo = mais energia em padrões largos (abaixo de 0,125 ciclos/pixel). Essa faixa mistura ruído largo e anatomia.",
         }[key]
         st.caption(explanation)
-        reliability = history["calibration"]["nps_reference"]["metrics"][key].get("repeatability_iqr")
-        if reliability is not None and np.isfinite(reliability):
-            st.caption(f"Em regiões diferentes da mesma CT real esta leitura mudaria cerca de {reliability:.1f} IQR".replace(".", ",") + "; por isso original e sintética são medidas nas mesmas regiões. A barra cinza é a margem de erro real de cada corte.")
+        st.caption("A régua é a diferença típica entre cortes vizinhos da mesma série real (mesma máquina). A barra cinza é a margem de erro de cada corte.")
         if comparison_rows:
             old_column, new_column = st.columns(2)
             old_column.caption(version_label(comparison_version))

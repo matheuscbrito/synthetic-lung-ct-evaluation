@@ -48,10 +48,10 @@ import numpy as np
 from wavelet.src.load_data import CasePaths, discover_cases
 from wavelet.src.run_pipeline import write_csv
 from wavelet.src.validate_cases import ValidCase, validate_case
-from frameworks.texture_evaluator.decision import brightness_statuses, brightness_verdict, technique_statuses, texture_status
+from frameworks.texture_evaluator.decision import add_noise, brightness_statuses, brightness_verdict, technique_statuses, texture_status
 from frameworks.texture_evaluator.regional import apply_pair_check
 from frameworks.texture_evaluator.run_mvp import calibrate, context_from_dict, context_to_dict, evaluate_pair
-from frameworks.noise_evaluator.integration import calibrate_nps, evaluate_nps_pair, noise_verdict
+from frameworks.noise_signature.criterio_nps import NPS_METRICS, calibrate as calibrate_nps, evaluate_pair as evaluate_nps_pair, noise_statuses, noise_verdict
 
 BOOTSTRAP = 2000
 HISTORY_FILE = "historico.json"
@@ -102,7 +102,7 @@ class Indicator(NamedTuple):
 
 # o ideal é a sintética igual à original
 INDICATORS = (
-    Indicator("aprovada", "Veredito final", "cortes aprovados (sem sinal de brilho nem de textura)", "final", 100.0, "% dos cortes", 5.0,
+    Indicator("aprovada", "Veredito final", "cortes aprovados (sem sinal de brilho, textura nem ruído)", "final", 100.0, "% dos cortes", 5.0,
               test=lambda row: row["final_status"] == "aprovada"),
     Indicator("abs_delta_mu", "Filtro de brilho: Δμ", "diferença da média de todos os pixels do pulmão", "brilho", 0.0, "|sintética − original|", .05,
               image="delta_mu"),
@@ -126,16 +126,14 @@ INDICATORS = (
               test=lambda row: row["wavelet_verdict"] != "textura preservada"),
     Indicator("map_area_textura_alterada_pct", "Mapa: textura por bloco (16 px)", "área do pulmão em que o bloco tem textura alterada", "textura", 0.0, "% do pulmão", 5.0),
     Indicator("map_corr_textura", "Mapa: correlação espacial", "a textura está nos mesmos lugares da original? (1 = sim)", "textura", 1.0, "correlação", .05),
-    Indicator("nps_abs_quantity_z", "NPS · quantidade", "quanto a intensidade das flutuações locais se afastou da original", "ruido", 0.0, "|diferença| em IQR", .20),
-    Indicator("nps_abs_grain_z", "NPS · tamanho do grão", "se as flutuações ficaram mais largas ou mais finas", "ruido", 0.0, "|diferença| em IQR", .20),
-    Indicator("nps_abs_low_band_z", "NPS · padrões largos", "parcela do ruído concentrada em variações lentas e largas", "ruido", 0.0, "|diferença| em IQR", .20),
-    Indicator("nps_abs_high_band_z", "NPS · grão fino", "parcela do ruído concentrada em variações rápidas e pequenas", "ruido", 0.0, "|diferença| em IQR", .20),
-    Indicator("nps_air_synthetic", "Ruído · manchas no ar", "% do ar fora do corpo com manchas que a original não tem", "ruido", 0.0, "% do ar", .2),
-    Indicator("nps_aprovada", "NPS · cortes aprovados", "cortes em que o ruído do pulmão ficou dentro de ±1 IQR e o ar fora do corpo não ganhou manchas", "ruido", 100.0, "% dos cortes", 5.0,
+    Indicator("nps_abs_quantity_z", "NPS · quantidade", "quanto o ruído do tecido mole ficou mais forte ou mais fraco que o da original", "ruido", 0.0, "|diferença| em IQR", .20),
+    Indicator("nps_abs_grain_z", "NPS · tamanho do grão", "se o grão do ruído ficou mais grosso ou mais fino", "ruido", 0.0, "|diferença| em IQR", .20),
+    Indicator("nps_abs_low_band_z", "NPS · padrões largos", "energia em variações largas (abaixo de 0,125 ciclos/pixel; mistura ruído largo e anatomia)", "ruido", 0.0, "|diferença| em IQR", .20),
+    Indicator("nps_aprovada", "NPS · cortes aprovados", "cortes em que o ruído do tecido mole ficou dentro de ±1 IQR da original nas três leituras", "ruido", 100.0, "% dos cortes", 5.0,
               test=lambda row: noise_verdict(row) == "aprovada"),
 )
 DECIMALS = {"wavelet_ratio": 2, "map_corr_textura": 2, "abs_delta_mu": 3, "abs_delta_ll": 3,
-            "nps_abs_quantity_z": 2, "nps_abs_grain_z": 2, "nps_abs_low_band_z": 2, "nps_abs_high_band_z": 2, "nps_air_synthetic": 2}
+            "nps_abs_quantity_z": 2, "nps_abs_grain_z": 2, "nps_abs_low_band_z": 2}
 FILTER_TEXT = {"approved": "filtro: aprovado", "manual_review": "filtro: revisão", "hard_reject": "filtro: rejeição"}
 DENSITY_TEXT = {"ok": "densidade: ok", "brighter": "densidade: clareou", "darker": "densidade: escureceu", "too_bright": "densidade: claro demais", "too_dark": "densidade: escuro demais"}
 
@@ -175,7 +173,7 @@ def load_rows(folder: Path, name: str) -> list[dict]:
     for row in rows:
         row["abs_delta_ll"] = abs(float(row["wavelet_ll_synthetic"]) - float(row["wavelet_ll_real"]))
         row["glcm_energy_pct"] = 100 * float(row["glcm_energy_synthetic"]) / float(row["glcm_energy_real"])
-        for metric in ("quantity", "grain", "low_band", "high_band"):
+        for metric in NPS_METRICS:
             key = f"nps_{metric}_z"
             row[f"nps_abs_{metric}_z"] = abs(float(row[key])) if key in row and row[key] not in {"", None} else float("nan")
     return rows
@@ -267,7 +265,7 @@ def add_version(history_dir: Path, name: str, folder: Path, mask_dir: Path | Non
         ctx = calibrate(list(valid.values()))
         history = {
             "reference": name, "mask_dir": str(mask_dir) if mask_dir else None,
-            "calibration": {**context_to_dict(ctx), "nps_reference": calibrate_nps(list(valid.values()), glcm_scale=context_to_dict(ctx)["glcm_scale"])},
+            "calibration": {**context_to_dict(ctx), "nps_reference": calibrate_nps(list(valid.values()))},
             "originals": {case: fingerprint(c.original) for case, c in valid.items()},
             "versions": [],
         }
@@ -285,6 +283,7 @@ def add_version(history_dir: Path, name: str, folder: Path, mask_dir: Path | Non
         item = valid[case]
         row = evaluate_pair(case, item.original, item.synthetic, item.lung_mask, ctx)
         row.update(evaluate_nps_pair(item.original, item.synthetic, item.lung_mask, history["calibration"]["nps_reference"]))
+        add_noise(row, noise_verdict(row), noise_statuses(row))
         rows.append({**row, "abs_delta_mu": abs(row["delta_mu"])})
     mode = apply_pair_check(rows)
     suspicious = sum(row["pair_status"] == "suspeito" for row in rows)
@@ -314,7 +313,7 @@ def refresh_history(history_dir: Path) -> str:
     if not reference_valid:
         raise PlacarError("não foi possível recarregar a versão de referência")
     ctx = calibrate(list(reference_valid.values()))
-    nps_reference = calibrate_nps(list(reference_valid.values()), glcm_scale=context_to_dict(ctx)["glcm_scale"])
+    nps_reference = calibrate_nps(list(reference_valid.values()))
     history["calibration"] = {**context_to_dict(ctx), "nps_reference": nps_reference}
     for version in history["versions"]:
         masks = Path(version["mask_dir"]) if version.get("mask_dir") else None
@@ -325,6 +324,7 @@ def refresh_history(history_dir: Path) -> str:
             item = valid[case]
             row = {**evaluate_pair(case, item.original, item.synthetic, item.lung_mask, ctx), "abs_delta_mu": 0.0}
             row.update(evaluate_nps_pair(item.original, item.synthetic, item.lung_mask, nps_reference))
+            add_noise(row, noise_verdict(row), noise_statuses(row))
             rows.append(row)
         for row in rows:
             row["abs_delta_mu"] = abs(row["delta_mu"])
@@ -416,6 +416,8 @@ def verdict_label(row: dict) -> str:
     if row["final_status"] == "rejeitar":
         return "rejeitar: brilho"
     if row["final_status"] == "revisar":
+        if row.get("final_reasons", "").startswith("ruído:"):
+            return "revisar: ruído (NPS/ar)"
         if row.get("nex_status") in {"alto", "baixo"}:
             return f"revisar: NEx {row['nex_status']}"
         return "revisar: só brilho" if row["wavelet_verdict"] == "textura preservada" else f"revisar: {row['wavelet_verdict']}"
