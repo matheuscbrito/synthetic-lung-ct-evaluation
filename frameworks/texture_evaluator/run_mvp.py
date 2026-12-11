@@ -17,6 +17,7 @@ from frameworks.texture_evaluator.glcm.src import RobustScale, calibrate_robust_
 from frameworks.texture_evaluator.decision import GLCM_METRICS, WAVELET_METRICS, decide, glcm_metric_columns, ll_columns, wavelet_metric_columns
 from frameworks.texture_evaluator.regional import apply_pair_check, calibrate_maps, pair_correlation, regional, regional_columns
 from frameworks.texture_evaluator.report import generate_report
+from frameworks.regua.fatias_coladas import load_regua
 
 def calibrate(valid) -> SimpleNamespace:
     """Réguas e limites tirados só das originais válidas; valem para todos os pares."""
@@ -45,20 +46,35 @@ def calibrate(valid) -> SimpleNamespace:
     # e para o brilho segundo a Wavelet (média da banda LL no pulmão)
     ll = [ll_mean(c.original, c.lung_mask, ruler['p1'], ruler['p99'], 'haar', 2, .9) for c in valid]
     ll_iqr = float(np.subtract(*np.percentile(ll, (75, 25))))
+    # Régua das fatias coladas (frameworks/regua): a sintética é comparada com a própria original, então a
+    # escala certa é quanto a medida muda entre duas fatias reais lado a lado, não entre pacientes diferentes
+    # (que mistura dose, corpo e anatomia e deixava a régua de 3 a 12× larga demais). O IQR entre as originais
+    # fica guardado em `iqr_entre_cts` só para comparação.
+    iqr_entre_cts = {'mean': mean_iqr, 'll': ll_iqr, 'nex': nex_reference['iqr'],
+                     **{f'glcm_{k}': v for k, v in glcm_iqr.items()}, **{f'wavelet_{k}': v for k, v in wavelet_iqr.items()}}
+    regua = load_regua()
+    if regua:
+        mean_iqr, ll_iqr = regua['mean'], regua['ll']
+        glcm_iqr = {key: regua[f'glcm_{key}'] for key in GLCM_METRICS}
+        wavelet_iqr = {key: regua[f'wavelet_{key}'] for key in WAVELET_METRICS}
+        nex_reference = {**nex_reference, 'iqr': regua['nex']}
     return SimpleNamespace(scale=scale, interval=interval, limits=limits, ruler=ruler, mean_iqr=mean_iqr, settings=settings,
-                           maps=calibrate_maps(valid, ruler, interval, limits), nex_reference=nex_reference, wavelet_iqr=wavelet_iqr, glcm_iqr=glcm_iqr, ll_iqr=ll_iqr)
+                           maps=calibrate_maps(valid, ruler, interval, limits), nex_reference=nex_reference, wavelet_iqr=wavelet_iqr, glcm_iqr=glcm_iqr, ll_iqr=ll_iqr,
+                           regua='fatias_coladas' if regua else 'entre_cts', iqr_entre_cts=iqr_entre_cts)
 
 def glcm_reading(features: dict) -> dict:
     return {key: features[f'glcm_{key}'] for key in GLCM_METRICS}
 
 def context_to_dict(ctx) -> dict:
     """Réguas e limites em JSON, para reaplicar a mesma calibração mais tarde."""
-    return {'glcm_scale': ctx.scale.as_dict(), 'density_interval': ctx.interval, 'density_limits': ctx.limits, 'mean_iqr': ctx.mean_iqr, 'maps': ctx.maps, 'nex_reference': ctx.nex_reference, 'wavelet_iqr': ctx.wavelet_iqr, 'glcm_iqr': ctx.glcm_iqr, 'll_iqr': ctx.ll_iqr}
+    return {'glcm_scale': ctx.scale.as_dict(), 'density_interval': ctx.interval, 'density_limits': ctx.limits, 'mean_iqr': ctx.mean_iqr, 'maps': ctx.maps, 'nex_reference': ctx.nex_reference, 'wavelet_iqr': ctx.wavelet_iqr, 'glcm_iqr': ctx.glcm_iqr, 'll_iqr': ctx.ll_iqr,
+            'regua': getattr(ctx, 'regua', 'entre_cts'), 'iqr_entre_cts': getattr(ctx, 'iqr_entre_cts', None)}
 
 def context_from_dict(data: dict) -> SimpleNamespace:
     scale = RobustScale(**data['glcm_scale'])
     return SimpleNamespace(scale=scale, interval=data['density_interval'], limits=data['density_limits'], ruler={'p1': scale.clip_low, 'p99': scale.clip_high},
-                           mean_iqr=data['mean_iqr'], settings=SimpleNamespace(wavelet='haar', min_tissue=.9), maps=data['maps'], nex_reference=data.get('nex_reference'), wavelet_iqr=data.get('wavelet_iqr'), glcm_iqr=data.get('glcm_iqr'), ll_iqr=data.get('ll_iqr'))
+                           mean_iqr=data['mean_iqr'], settings=SimpleNamespace(wavelet='haar', min_tissue=.9), maps=data['maps'], nex_reference=data.get('nex_reference'), wavelet_iqr=data.get('wavelet_iqr'), glcm_iqr=data.get('glcm_iqr'), ll_iqr=data.get('ll_iqr'),
+                           regua=data.get('regua', 'entre_cts'), iqr_entre_cts=data.get('iqr_entre_cts'))
 
 def evaluate_pair(case_id, original, synthetic, mask, ctx) -> dict:
     """Mede brilho, GLCM e Wavelet de um par e devolve a linha com a decisão final na frente."""

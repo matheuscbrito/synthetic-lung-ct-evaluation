@@ -110,11 +110,18 @@ def calibrate_nps(cases) -> dict:
     count = len(values["quantity"])
     if not count:
         raise ValueError("nenhuma CT real possui tecido mole suficiente para calibrar o NPS")
+    # Régua das fatias coladas (frameworks/regua): quanto a leitura muda entre duas fatias reais lado a lado.
+    # O IQR entre as CTs reais fica em `iqr_entre_cts`, só para comparação: ele mistura doses diferentes e
+    # deixava a quantidade de ruído cega (8× mais larga que a variação entre fatias coladas).
+    from frameworks.regua.fatias_coladas import load_regua
+    regua = load_regua()
     metrics = {}
     for key, readings in values.items():
         p25, median, p75, iqr = _safe_iqr(readings)
-        metrics[key] = {"p25": p25, "median": median, "p75": p75, "iqr": iqr}
-    return {"config": MASKED_CONFIG, "n_cases": count, "metrics": metrics}
+        metrics[key] = {"p25": p25, "median": median, "p75": p75, "iqr_entre_cts": iqr,
+                        "iqr": regua[f"nps_{key}"] if regua else iqr}
+    return {"config": MASKED_CONFIG, "n_cases": count, "metrics": metrics,
+            "regua": "fatias_coladas" if regua else "entre_cts"}
 
 
 def status_from_z(z: float) -> str:

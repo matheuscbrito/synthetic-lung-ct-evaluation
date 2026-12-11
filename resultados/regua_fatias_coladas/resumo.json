@@ -1,0 +1,102 @@
+{
+  "fonte": "data/monai_physio_pilot/TCIA-4DLung",
+  "fases": [
+    "g000",
+    "g020",
+    "g050",
+    "g080"
+  ],
+  "n_fatias": 2215,
+  "pacientes": [
+    "100_HM10395",
+    "103_HM10395",
+    "104_HM10395",
+    "106_HM10395",
+    "107_HM10395",
+    "109_HM10395",
+    "110_HM10395",
+    "113_HM10395",
+    "115_HM10395",
+    "117_HM10395",
+    "118_HM10395"
+  ],
+  "metricas": {
+    "mean": {
+      "coladas": 0.025316672166710824,
+      "pares_coladas": 2151,
+      "seis_fatias": 0.08070761958569073,
+      "pares_seis": 1860,
+      "entre_cts_4dlung": 0.15477323064843462
+    },
+    "ll": {
+      "coladas": 0.00934187681120946,
+      "pares_coladas": 2151,
+      "seis_fatias": 0.031044098059708036,
+      "pares_seis": 1860,
+      "entre_cts_4dlung": 0.05511387436660353
+    },
+    "glcm_contrast": {
+      "coladas": 0.40075785203676073,
+      "pares_coladas": 2151,
+      "seis_fatias": 0.8525483620715231,
+      "pares_seis": 1860,
+      "entre_cts_4dlung": 1.4349493236977926
+    },
+    "glcm_energy": {
+      "coladas": 0.005165999442953248,
+      "pares_coladas": 2151,
+      "seis_fatias": 0.012908788356670503,
+      "pares_seis": 1860,
+      "entre_cts_4dlung": 0.03105339628785213
+    },
+    "wavelet_fine": {
+      "coladas": 0.00020162797826989414,
+      "pares_coladas": 2151,
+      "seis_fatias": 0.00042576426805638083,
+      "pares_seis": 1860,
+      "entre_cts_4dlung": 0.0006955037308297332
+    },
+    "wavelet_coarse": {
+      "coladas": 0.001563588978615648,
+      "pares_coladas": 2151,
+      "seis_fatias": 0.00331178214585228,
+      "pares_seis": 1860,
+      "entre_cts_4dlung": 0.005770374710694413
+    },
+    "wavelet_entropy": {
+      "coladas": 0.003513132632524396,
+      "pares_coladas": 2151,
+      "seis_fatias": 0.007002324783908054,
+      "pares_seis": 1860,
+      "entre_cts_4dlung": 0.011728020542335127
+    },
+    "nex": {
+      "coladas": 0.20663252686723632,
+      "pares_coladas": 1968,
+      "seis_fatias": 0.25954053914911257,
+      "pares_seis": 1688,
+      "entre_cts_4dlung": 0.27162927232247164
+    },
+    "nps_quantity": {
+      "coladas": 0.005173751940085888,
+      "pares_coladas": 2151,
+      "seis_fatias": 0.014089911669303047,
+      "pares_seis": 1860,
+      "entre_cts_4dlung": 0.03739696640485507
+    },
+    "nps_grain": {
+      "coladas": 0.005469857799052957,
+      "pares_coladas": 2151,
+      "seis_fatias": 0.008386785502312671,
+      "pares_seis": 1860,
+      "entre_cts_4dlung": 0.01901873712326385
+    },
+    "nps_high_band": {
+      "coladas": 0.025109274235489254,
+      "pares_coladas": 2151,
+      "seis_fatias": 0.036208531783776365,
+      "pares_seis": 1860,
+      "entre_cts_4dlung": 0.0779352471535486
+    }
+  }
+}
