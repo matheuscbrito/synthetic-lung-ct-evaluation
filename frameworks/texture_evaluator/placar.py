@@ -128,12 +128,13 @@ INDICATORS = (
     Indicator("map_corr_textura", "Mapa: correlação espacial", "a textura está nos mesmos lugares da original? (1 = sim)", "textura", 1.0, "correlação", .05),
     Indicator("nps_abs_quantity_z", "NPS · quantidade", "quanto o ruído do tecido mole ficou mais forte ou mais fraco que o da original", "ruido", 0.0, "|diferença| em IQR", .20),
     Indicator("nps_abs_grain_z", "NPS · tamanho do grão", "se o grão do ruído ficou mais grosso ou mais fino", "ruido", 0.0, "|diferença| em IQR", .20),
+    Indicator("nps_abs_high_band_z", "NPS · grão fino", "parcela do ruído nas pintinhas mais finas (acima de 0,30 ciclos/pixel)", "ruido", 0.0, "|diferença| em IQR", .20),
     Indicator("nps_abs_low_band_z", "NPS · padrões largos", "energia em variações largas (abaixo de 0,125 ciclos/pixel; mistura ruído largo e anatomia)", "ruido", 0.0, "|diferença| em IQR", .20),
-    Indicator("nps_aprovada", "NPS · cortes aprovados", "cortes em que o ruído do tecido mole ficou dentro de ±1 IQR da original nas três leituras", "ruido", 100.0, "% dos cortes", 5.0,
+    Indicator("nps_aprovada", "NPS · cortes aprovados", "cortes em que o ruído do tecido mole ficou dentro de ±1 IQR da original nas quatro leituras", "ruido", 100.0, "% dos cortes", 5.0,
               test=lambda row: noise_verdict(row) == "aprovada"),
 )
 DECIMALS = {"wavelet_ratio": 2, "map_corr_textura": 2, "abs_delta_mu": 3, "abs_delta_ll": 3,
-            "nps_abs_quantity_z": 2, "nps_abs_grain_z": 2, "nps_abs_low_band_z": 2}
+            "nps_abs_quantity_z": 2, "nps_abs_grain_z": 2, "nps_abs_high_band_z": 2, "nps_abs_low_band_z": 2}
 FILTER_TEXT = {"approved": "filtro: aprovado", "manual_review": "filtro: revisão", "hard_reject": "filtro: rejeição"}
 DENSITY_TEXT = {"ok": "densidade: ok", "brighter": "densidade: clareou", "darker": "densidade: escureceu", "too_bright": "densidade: claro demais", "too_dark": "densidade: escuro demais"}
 
@@ -417,7 +418,7 @@ def verdict_label(row: dict) -> str:
         return "rejeitar: brilho"
     if row["final_status"] == "revisar":
         if row.get("final_reasons", "").startswith("ruído:"):
-            return "revisar: ruído (NPS/ar)"
+            return "revisar: ruído (NPS)"
         if row.get("nex_status") in {"alto", "baixo"}:
             return f"revisar: NEx {row['nex_status']}"
         return "revisar: só brilho" if row["wavelet_verdict"] == "textura preservada" else f"revisar: {row['wavelet_verdict']}"

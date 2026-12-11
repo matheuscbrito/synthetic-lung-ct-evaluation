@@ -15,8 +15,8 @@ Três perguntas, nesta ordem:
    inconclusivo, nunca reprova sozinho.
 
 5. **O ruído está certo?** Veredito do critério de ruído (NPS no tecido mole e
-   manchas no ar, `noise_signature/criterio_nps.py`), aplicado depois por
-   `add_noise`: revisão ou reprovada no ruído mandam o corte para revisão.
+   `noise_signature/criterio_nps.py`), aplicado depois por `add_noise`: revisão,
+   reprovada ou inconclusivo (ruído não medido) mandam o corte para revisão.
 
 Resultado: `aprovada`, `revisar` ou `rejeitar`, com os motivos em texto.
 Rejeição direta só vem do brilho; defeito de textura ou de ruído manda para
@@ -163,15 +163,15 @@ def decide(row: dict) -> dict:
 
 
 def add_noise(row: dict, verdict: str, statuses: dict) -> dict:
-    """Leva o veredito de ruído ao veredito final: revisão ou reprovada no ruído = revisar.
+    """Leva o veredito de ruído ao veredito final: revisão, reprovada ou não medido = revisar.
 
     Fica fora de `decide` porque o ruído é medido depois (critério próprio, com régua própria).
     Com o brilho rejeitado, o ruído é registrado só como contexto, como a textura.
     """
-    if verdict not in {"revisão", "reprovada"} or row["final_status"] == "rejeitar":
+    if verdict not in {"revisão", "reprovada", "inconclusivo"} or row["final_status"] == "rejeitar":
         return row
     flagged = [f"{label} {status}" for label, status in statuses.items() if status in {"revisão", "reprovada", "inconclusivo"}]
-    reason = f"ruído: {verdict} ({', '.join(flagged)})"
+    reason = f"ruído: {verdict} ({', '.join(flagged)})" if verdict != "inconclusivo" else "ruído: não medido (tecido mole insuficiente)"
     reasons = "" if row["final_status"] == "aprovada" else row["final_reasons"]
     row["final_status"] = "revisar"
     row["final_reasons"] = f"{reasons}; {reason}" if reasons else reason

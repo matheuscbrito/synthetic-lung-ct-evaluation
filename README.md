@@ -66,19 +66,19 @@ O veredito de textura é o da técnica mais severa. O NEx é pareado como as out
 - O Dgen erra nas duas frentes, como esperado para um gerador que cria um pulmão novo.
 - No Dgen, a Wavelet LL pegou 3 cortes claros demais que passavam pelo filtro da GLCM.
 
-### 5. Critério de ruído: NPS no tecido mole + manchas no ar
+### 5. Critério de ruído: NPS no tecido mole
 
 | leitura | o que mede | régua |
 |---|---|---|
 | **NPS · quantidade** | força do ruído (σ na faixa ≥ 0,125 ciclos/pixel) | Δ em IQR da diferença entre **cortes vizinhos da mesma série** real; 1 / 2 IQR |
 | **NPS · tamanho do grão** | frequência média do ruído na mesma faixa (menor = grão mais grosso) | idem |
+| **NPS · grão fino** | parcela da energia acima de 0,30 ciclos/pixel (pintinhas de 1 a 3 px) | idem |
 | **NPS · padrões largos** | energia em 0,047–0,125 ÷ energia ≥ 0,125 (mistura ruído largo e anatomia) | idem |
-| **Manchas no ar** | % do ar fora do corpo com desvio > 3× o ruído natural (a real é lisa ali) | ≤ 0,5% aprovada, ≤ 2% revisão |
 
 - O NPS é medido no tecido mole homogêneo fora do pulmão, nos mesmos pixels da real e da sintética, pela autocovariância com máscara (blocos de 64 px, janela de lag L = 44). A região não precisa caber num quadrado. Código: [`frameworks/noise_signature/criterio_nps.py`](frameworks/noise_signature/criterio_nps.py).
-- Cada leitura só pesa se o IC 95% (bootstrap dos blocos) não inclui zero; a pior das quatro decide. Sem tecido mole suficiente, o corte não aprova.
-- A régua não é o IQR entre CTs reais, como no brilho e na textura. As CTs reais têm doses diferentes, e com aquela régua a quantidade de ruído só seria apontada acima de 2,5×. A validação está em [`resultados/ruido_criterio_nps/resumo.md`](resultados/ruido_criterio_nps/resumo.md): cópia perfeita com outro ruído 86% aprovada e 0% reprovada; grão mais grosso, imagem borrada e ruído ±30% apontados em todos os cortes.
-- No `final_status`, ruído em revisão ou reprovado manda o corte para **revisar** (como a textura); rejeição direta continua vindo só do brilho. Com isso, no placar atual o gpbo-11-full passa de 30 para 5 cortes aprovados no veredito final (25 só por ruído, a maioria manchas no ar e grão).
+- Cada leitura só pesa se o IC 95% (bootstrap dos blocos) não inclui zero; a pior das quatro decide. Só conta o que se mede na região homogênea de tecido mole; as manchas no ar do `noise_evaluator` são medidas como diagnóstico, mas não entram no veredito.
+- A régua não é o IQR entre CTs reais, como no brilho e na textura. As CTs reais têm doses diferentes, e com aquela régua a quantidade de ruído só seria apontada acima de 2,5×. A validação está em [`resultados/ruido_criterio_nps/resumo.md`](resultados/ruido_criterio_nps/resumo.md): com as quatro leituras, cópia perfeita com outro ruído 62% aprovada e 3% reprovada; grão mais grosso, imagem borrada e ruído 12% maior ou 30% menor apontados em todos os cortes.
+- No `final_status`, ruído em revisão, reprovado ou não medido manda o corte para **revisar** (como a textura); rejeição direta continua vindo só do brilho. Com isso, no placar atual o gpbo-11-full passa de 30 para 5 cortes aprovados no veredito final (contagem atualizada em `resultados/ruido_criterio_nps/resumo.md`).
 
 ## Avaliação de ruído por NPS (pulmão, `noise_evaluator`)
 

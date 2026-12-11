@@ -99,18 +99,18 @@ def flat(cond: str, case_id: str, partner: str, row: dict) -> dict:
 
 
 def run_case(task):
-    index, case_id, ref, synth, partner = task
+    index, case_id, ref, synth, partner, region = task
     valid, _ = load()
     case = valid[case_id]
     rng = np.random.default_rng(SEED + index)
     rows = []
     for name, image in defects(case, rng).items():
-        rows.append(flat(name, case_id, "", cn.evaluate_pair(case.original, image, case.lung_mask, ref)))
+        rows.append(flat(name, case_id, "", cn.evaluate_pair(case.original, image, case.lung_mask, ref, region=region)))
     for name, image in synth.items():
-        rows.append(flat(name, case_id, "", cn.evaluate_pair(case.original, image, case.lung_mask, ref)))
+        rows.append(flat(name, case_id, "", cn.evaluate_pair(case.original, image, case.lung_mask, ref, region=region)))
     if partner:
         other = valid[partner]
-        rows.append(flat("vizinho real (mesma série)", case_id, partner, cn.evaluate_pair(case.original, other.original, case.lung_mask, ref)))
+        rows.append(flat("vizinho real (mesma série)", case_id, partner, cn.evaluate_pair(case.original, other.original, case.lung_mask, ref, region=region)))
     return rows
 
 
@@ -156,7 +156,7 @@ def summarize(rows: list[dict], reference: dict) -> list[dict]:
             line = {"ruler": ruler, "condition": name, "group": group, "expected": expected, "n": n,
                     **{f"pct_{s}": 100 * verdicts[s] / n for s in (*cn.METRIC_STATUSES, "inconclusivo")}}
             for key in cn.NPS_METRICS:
-                pct = [100 * np.exp(float(r[f"{key}_d"])) if key != "grain" else 100 * float(r[f"{key}_synthetic"]) / float(r[f"{key}_real"])
+                pct = [100 * np.exp(float(r[f"{key}_d"])) if key not in ("grain", "high_band") else 100 * float(r[f"{key}_synthetic"]) / float(r[f"{key}_real"])
                        for r in subset if r.get(f"{key}_d") not in (None, "")]
                 line[f"{key}_median_pct"] = float(np.median(pct)) if pct else float("nan")
                 line[f"{key}_flagged_pct"] = 100 * (metric_counts[key]["revisão"] + metric_counts[key]["reprovada"]) / n
@@ -176,6 +176,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", type=Path, default=Path("resultados/ruido_criterio_nps"))
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--region", choices=("duas", "original"), default=cn.REGION,
+                        help="duas: tecido mole das duas imagens (interseção); original: só o da original, como a main")
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -193,14 +195,15 @@ def main() -> None:
                 assert np.array_equal(case.original, valid[case.paths.case_id].original)
                 synth[case.paths.case_id][name] = case.synthetic
 
-    tasks = [(k, i, reference, synth[i], partners.get(i, "")) for k, i in enumerate(ids)]
+    tasks = [(k, i, reference, synth[i], partners.get(i, ""), args.region) for k, i in enumerate(ids)]
+    suffix = "" if args.region == cn.REGION else f"_regiao_{args.region}"
     rows = []
     with ProcessPoolExecutor(args.workers) as pool:
         for part in pool.map(run_case, tasks):
             rows.extend(part)
-    write_csv(args.output_dir / "por_corte.csv", rows)
+    write_csv(args.output_dir / f"por_corte{suffix}.csv", rows)
     table = summarize(rows, reference)
-    write_csv(args.output_dir / "resumo_condicoes.csv", table)
+    write_csv(args.output_dir / f"resumo_condicoes{suffix}.csv", table)
     for line in table:
         print(f"{line['ruler']:9s} {line['condition']:45s} n={line['n']:2d} "
               f"apr {line['pct_aprovada']:5.1f} rev {line['pct_revisão']:5.1f} rep {line['pct_reprovada']:5.1f} inc {line['pct_inconclusivo']:4.1f} | "

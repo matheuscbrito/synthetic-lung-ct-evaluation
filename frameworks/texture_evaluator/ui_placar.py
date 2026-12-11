@@ -545,6 +545,10 @@ def case_comparison_table(board: dict, case_id: str, baseline: str, version: str
 
 def noise_cell(row: dict, label: str, value, z_key: str | None) -> str:
     """Classificação e distância de uma leitura do ruído, em texto curto para a tabela."""
+    if label == AIR_LABEL:   # diagnóstico: não entra no veredito
+        status = row.get("nps_air_status", "inconclusivo") if air_available(row) else "inconclusivo"
+        amount = value(row)
+        return f"{STATUS_MARK[status]} {status} · {amount:.1f}% do ar (não decide)" if np.isfinite(amount) else "sem medida (não decide)"
     status = noise_statuses(row)[label]
     if z_key is None:
         amount = value(row)
@@ -779,7 +783,7 @@ def verdict_matrix(rows: list[dict], mode: str = "textura", case_order: list[str
         combined, techniques, statuses_of, verdict_of = "Ruído (combinado)", list(NOISE_READINGS.values()), noise_statuses, noise_verdict
         metric_by_label = {label: key for key, label in NOISE_READINGS.items()}
         reason_of = lambda row, technique: noise_reason(row, metric_by_label[technique])
-        combined_reason = lambda row: "A pior das quatro leituras decide: três medem o NPS do ruído no tecido mole e uma procura manchas inventadas no ar fora do corpo."
+        combined_reason = lambda row: "A pior das quatro leituras do NPS no tecido mole decide. As manchas no ar são só diagnóstico."
     else:
         combined, techniques, statuses_of, verdict_of = "Textura (combinado)", TECHNIQUES, technique_statuses, texture_status
         reason_of, combined_reason = (lambda row, technique: technique_reason(row, technique) or "dentro da faixa"), (lambda row: texture_decision(row)[1])
@@ -892,6 +896,7 @@ def metrics_table(rows: list[dict], mode: str) -> pd.DataFrame:
             "maior distância (IQR)": max((abs(number_or_nan(row, f"nps_{key}_z")) for key in NPS_METRICS), default=float("nan")),
             "quantidade (IQR)": number_or_nan(row, "nps_quantity_z"),
             "tamanho do grão (IQR)": number_or_nan(row, "nps_grain_z"),
+            "grão fino (IQR)": number_or_nan(row, "nps_high_band_z"),
             "padrões largos (IQR)": number_or_nan(row, "nps_low_band_z"),
             "manchas no ar (% do ar)": number_or_nan(row, "nps_air_synthetic"),
             "blocos de 64 px": number_or_nan(row, "nps_tiles"),
@@ -933,19 +938,19 @@ def show_method_cards(mode: str, reference: dict):
             ], columns=["técnica", "o que ela mede"]), hide_index=True, width="stretch")
     elif mode == "ruido":
         st.markdown("#### Como ler o ruído")
-        st.write("**Ruído aqui é o sobe-e-desce dos pixels que não é anatomia.** Ele é medido de duas formas, e a pior leitura decide o corte.")
+        st.write("**Ruído aqui é o sobe-e-desce dos pixels que não é anatomia.** Só o NPS na região homogênea de tecido mole decide; a pior das quatro leituras define o corte.")
         st.markdown("""
-- **(a) NPS no tecido mole.** O ruído do tomógrafo é medido onde não há estrutura: no tecido mole homogêneo fora do pulmão (no pulmão a textura do parênquima se confunde com ruído). O NPS sai da autocovariância calculada só com os pixels dessa região, em blocos de 64 px, então a região não precisa caber num quadrado. Três leituras: **quantidade** (força do ruído), **tamanho do grão** (fino ou grosso) e **padrões largos** (energia abaixo de 0,125 ciclos/pixel, que mistura ruído largo e anatomia).
+- **(a) NPS no tecido mole.** O ruído do tomógrafo é medido onde não há estrutura: no tecido mole homogêneo fora do pulmão (no pulmão a textura do parênquima se confunde com ruído). O NPS sai da autocovariância calculada só com os pixels dessa região, em blocos de 64 px, então a região não precisa caber num quadrado. Quatro leituras: **quantidade** (força do ruído), **tamanho do grão** (fino ou grosso), **grão fino** (parcela nas pintinhas de 1 a 3 px) e **padrões largos** (energia abaixo de 0,125 ciclos/pixel, que mistura ruído largo e anatomia).
 - **Mesmos pixels.** Original e sintética são medidas nos mesmos pixels (a parte de tecido mole comum às duas). Nenhuma imagem escolhe a região pelo próprio ruído; isso favoreceria a que escolhe.
 - **A régua.** A diferença sintética − original é dividida pela diferença típica entre **cortes vizinhos da mesma série real** (a mesma máquina). A variação entre CTs reais quaisquer não serve: as CTs têm doses diferentes, e com ela a quantidade de ruído só seria apontada se mudasse mais de 2,5×.
-- **(b) Manchas no ar.** O ar fora do corpo na CT original é perfeitamente liso. Qualquer mancha ali na sintética foi inventada pelo gerador. Conta a % do ar com desvio maior que 3 vezes o ruído natural da CT. Até 0,5% é aprovada; até 2%, revisão; acima, reprovada (regra de política; as CTs reais têm 0%).
+- **Manchas no ar (só diagnóstico).** Mostra a % do ar fora do corpo com desvio maior que 3× o ruído natural. Fica visível para consulta, mas não entra no veredito: o critério de ruído só considera a região homogênea onde a autocovariância é calculada.
 - **Incerteza da medida.** Cada leitura do NPS vem com uma margem de erro (bootstrap dos blocos). Só conta como diferença quando passa da régua *e* a margem de erro não inclui zero.
-- **Pouco tecido mole.** Com menos de 3 blocos o NPS fica inconclusivo e o corte nunca sai aprovado: vai no mínimo para revisão.
+- **Pouco tecido mole.** Com menos de 3 blocos o NPS fica inconclusivo e, no veredito final, o corte vai para revisão.
 """)
         approved, review, rejected = st.columns(3)
-        approved.success("**Próximo da original**\n\nNPS até 1 IQR da original; ar até 0,5% com manchas > 3× ruído natural.", icon=":material/check_circle:")
-        review.warning("**Revisar**\n\nNPS entre 1 e 2 IQR; ar entre 0,5% e 2% com manchas > 3× ruído natural.", icon=":material/visibility:")
-        rejected.error("**Distante**\n\nNPS passou de 2 IQR; ar acima de 2% com manchas > 3× ruído natural.", icon=":material/cancel:")
+        approved.success("**Próximo da original**\n\nAs quatro leituras do NPS até 1 IQR da original.", icon=":material/check_circle:")
+        review.warning("**Revisar**\n\nAlguma leitura do NPS entre 1 e 2 IQR.", icon=":material/visibility:")
+        rejected.error("**Distante**\n\nAlguma leitura do NPS passou de 2 IQR.", icon=":material/cancel:")
         st.caption("IQR aqui é a diferença típica entre cortes vizinhos da mesma série real. A pior das quatro leituras define o resultado do corte.")
         with st.expander("Quantidade, tamanho do grão e cores — sem jargão", expanded=True):
             st.markdown("""
@@ -1483,6 +1488,7 @@ elif mode == "ruido":
         explanation = {
             "quantity": "Positivo = flutuação mais forte; negativo = mais fraca.",
             "grain": "Positivo = grão mais fino; negativo = mais largo.",
+            "high_band": "Positivo = mais ruído nas pintinhas mais finas (1 a 3 px).",
             "low_band": "Positivo = mais energia em padrões largos (abaixo de 0,125 ciclos/pixel). Essa faixa mistura ruído largo e anatomia.",
         }[key]
         st.caption(explanation)
@@ -1495,7 +1501,7 @@ elif mode == "ruido":
             clicked_case = selectable_chart(new_column, metric_chart(rows, "nps", key, shared_rows), f"nps_{key}_{version}", "ruido") or clicked_case
         else:
             clicked_case = selectable_chart(st, metric_chart(rows, "nps", key), f"nps_{key}", "ruido") or clicked_case
-    st.markdown(f"**{AIR_LABEL}**")
+    st.markdown(f"**{AIR_LABEL} (diagnóstico, não decide)**")
     st.caption("Na CT original o ar fora do corpo é liso. Cada ponto mostra quanto desse ar ganhou manchas mais fortes que 3× o ruído natural da própria CT — nível que o ruído natural quase nunca atinge (0,3% dos pixels). Verde até 0,5%; amarelo até 2%; vermelho acima.")
     if comparison_rows:
         old_column, new_column = st.columns(2)

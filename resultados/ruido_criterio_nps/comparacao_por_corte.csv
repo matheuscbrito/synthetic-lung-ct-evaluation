@@ -1,0 +1,628 @@
+condition,case_id,old,new,old_quantity,old_grain,old_low_band,old_high_band,new_quantity,new_grain,new_low_band,old_rois,new_tiles
+"brilho +0,05",1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,21,35
+"ruído × 1,15",1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,21,31
+"ruído × 1,3",1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,21,31
+"ruído × 1,5",1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,revisão,reprovada,aprovada,aprovada,aprovada,revisão,revisão,reprovada,aprovada,21,27
+"ruído × 0,8",1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,21,35
+"ruído × 0,6",1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,aprovada,21,35
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,21,31
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,21,31
+"imagem borrada 0,5 px",1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,21,28
+"imagem borrada 0,8 px",1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,revisão,reprovada,aprovada,aprovada,revisão,revisão,reprovada,reprovada,revisão,21,30
+padrões largos 30%,1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,21,31
+padrões largos 60%,1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,21,30
+nova realização do ruído,1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,21,35
+Dsr,1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,21,19
+Dsr-baseline,1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,21,32
+Dsr-gpbo11,1.000000-P4P100S300I00003 Gated 0.0A-29193-1-058,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,revisão,21,28
+"brilho +0,05",1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,9
+"ruído × 1,15",1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,15,9
+"ruído × 1,3",1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,9
+"ruído × 1,5",1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,15,9
+"ruído × 0,8",1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,15,9
+"ruído × 0,6",1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,9
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,9
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,9
+"imagem borrada 0,5 px",1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,9
+"imagem borrada 0,8 px",1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,revisão,reprovada,aprovada,aprovada,revisão,aprovada,reprovada,reprovada,revisão,15,8
+padrões largos 30%,1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,8
+padrões largos 60%,1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,8
+nova realização do ruído,1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,9
+Dsr,1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,15,3
+Dsr-baseline,1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,15,7
+Dsr-gpbo11,1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,6
+vizinho real (mesma série),1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059,reprovada,revisão,revisão,revisão,aprovada,reprovada,aprovada,revisão,aprovada,15,8
+"brilho +0,05",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,12,14
+"ruído × 1,15",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,12,14
+"ruído × 1,3",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,12,14
+"ruído × 1,5",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,revisão,reprovada,aprovada,aprovada,aprovada,revisão,revisão,reprovada,aprovada,12,14
+"ruído × 0,8",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,12,14
+"ruído × 0,6",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,12,14
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,12,14
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,12,14
+"imagem borrada 0,5 px",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,12,14
+"imagem borrada 0,8 px",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,12,14
+padrões largos 30%,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,12,14
+padrões largos 60%,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,12,14
+nova realização do ruído,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,12,14
+Dsr,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,revisão,reprovada,aprovada,aprovada,revisão,aprovada,aprovada,reprovada,revisão,12,13
+Dsr-baseline,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,12,14
+Dsr-gpbo11,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,12,14
+vizinho real (mesma série),1.000000-P4P105S300I00006 Gated 20.0A-02729-1-042,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,12,13
+"brilho +0,05",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,11
+"ruído × 1,15",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,15,11
+"ruído × 1,3",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,9
+"ruído × 1,5",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,15,10
+"ruído × 0,8",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,11
+"ruído × 0,6",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,15,11
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,9
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,9
+"imagem borrada 0,5 px",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,9
+"imagem borrada 0,8 px",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,15,9
+padrões largos 30%,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,10
+padrões largos 60%,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,10
+nova realização do ruído,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,15,10
+Dsr,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,revisão,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,15,9
+Dsr-baseline,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,15,9
+Dsr-gpbo11,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,9
+vizinho real (mesma série),1.000000-P4P105S300I00006 Gated 20.0A-02729-1-070,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,9
+"brilho +0,05",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,13
+"ruído × 1,15",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,16,13
+"ruído × 1,3",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,16,13
+"ruído × 1,5",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,16,10
+"ruído × 0,8",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,13
+"ruído × 0,6",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,16,13
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,16,13
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,16,13
+"imagem borrada 0,5 px",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,16,13
+"imagem borrada 0,8 px",1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,16,11
+padrões largos 30%,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,13
+padrões largos 60%,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,12
+nova realização do ruído,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,13
+Dsr,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,revisão,revisão,aprovada,revisão,revisão,aprovada,aprovada,aprovada,revisão,16,12
+Dsr-baseline,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,aprovada,16,10
+Dsr-gpbo11,1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,16,12
+vizinho real (mesma série),1.000000-P4P105S300I00006 Gated 20.0A-02729-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,13
+"brilho +0,05",1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,14
+"ruído × 1,15",1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,16,14
+"ruído × 1,3",1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,16,14
+"ruído × 1,5",1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,16,14
+"ruído × 0,8",1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,14
+"ruído × 0,6",1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,aprovada,16,14
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,16,14
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,16,13
+"imagem borrada 0,5 px",1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,16,13
+"imagem borrada 0,8 px",1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,16,9
+padrões largos 30%,1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,13
+padrões largos 60%,1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,16,9
+nova realização do ruído,1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,14
+Dsr,1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,revisão,revisão,aprovada,revisão,revisão,revisão,aprovada,revisão,revisão,16,13
+Dsr-baseline,1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,revisão,aprovada,16,11
+Dsr-gpbo11,1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,16,13
+vizinho real (mesma série),1.000000-P4P105S300I00008 Gated 40.0A-54784-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,9
+"brilho +0,05",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,18,9
+"ruído × 1,15",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,18,9
+"ruído × 1,3",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,18,9
+"ruído × 1,5",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,18,9
+"ruído × 0,8",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,18,9
+"ruído × 0,6",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,revisão,18,9
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,18,9
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,18,9
+"imagem borrada 0,5 px",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,18,9
+"imagem borrada 0,8 px",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,18,9
+padrões largos 30%,1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,18,9
+padrões largos 60%,1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,18,9
+nova realização do ruído,1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,18,9
+Dsr,1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,revisão,reprovada,aprovada,revisão,revisão,revisão,aprovada,aprovada,reprovada,18,9
+Dsr-baseline,1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,revisão,revisão,aprovada,aprovada,aprovada,revisão,aprovada,revisão,aprovada,18,9
+Dsr-gpbo11,1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,18,9
+vizinho real (mesma série),1.000000-P4P105S300I00009 Gated 50.0A-40237-1-078,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,18,9
+"brilho +0,05",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,9
+"ruído × 1,15",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,16,9
+"ruído × 1,3",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,16,9
+"ruído × 1,5",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,16,9
+"ruído × 0,8",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,9
+"ruído × 0,6",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,revisão,16,9
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,16,9
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,16,9
+"imagem borrada 0,5 px",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,revisão,reprovada,aprovada,aprovada,aprovada,revisão,revisão,reprovada,aprovada,16,9
+"imagem borrada 0,8 px",1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,16,9
+padrões largos 30%,1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,9
+padrões largos 60%,1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,16,9
+nova realização do ruído,1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,9
+Dsr,1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,revisão,revisão,aprovada,revisão,revisão,revisão,aprovada,aprovada,revisão,16,9
+Dsr-baseline,1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,aprovada,aprovada,16,9
+Dsr-gpbo11,1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,9
+vizinho real (mesma série),1.000000-P4P105S300I00009 Gated 50.0A-40237-1-081,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,16,9
+"brilho +0,05",1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,15
+"ruído × 1,15",1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,15,15
+"ruído × 1,3",1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,15
+"ruído × 1,5",1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,15,15
+"ruído × 0,8",1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,15
+"ruído × 0,6",1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,15
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,15
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,15
+"imagem borrada 0,5 px",1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,15,15
+"imagem borrada 0,8 px",1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,15,14
+padrões largos 30%,1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,15
+padrões largos 60%,1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,15
+nova realização do ruído,1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,15
+Dsr,1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,revisão,revisão,aprovada,revisão,revisão,revisão,aprovada,revisão,aprovada,15,6
+Dsr-baseline,1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,14
+Dsr-gpbo11,1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,revisão,15,12
+vizinho real (mesma série),1.000000-P4P105S300I00010 Gated 60.0A-69158-1-056,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,8
+"brilho +0,05",1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,aprovada,,,,,aprovada,aprovada,aprovada,0,31
+"ruído × 1,15",1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,aprovada,,,,,aprovada,aprovada,aprovada,0,28
+"ruído × 1,3",1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,reprovada,,,,,aprovada,reprovada,aprovada,0,29
+"ruído × 1,5",1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,reprovada,,,,,revisão,reprovada,aprovada,0,27
+"ruído × 0,8",1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,aprovada,,,,,aprovada,aprovada,aprovada,0,31
+"ruído × 0,6",1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,revisão,,,,,revisão,revisão,aprovada,0,31
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,reprovada,,,,,aprovada,reprovada,aprovada,0,28
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,reprovada,,,,,aprovada,reprovada,aprovada,0,28
+"imagem borrada 0,5 px",1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,reprovada,,,,,aprovada,reprovada,aprovada,0,28
+"imagem borrada 0,8 px",1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,reprovada,,,,,reprovada,reprovada,revisão,0,30
+padrões largos 30%,1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,aprovada,,,,,aprovada,aprovada,aprovada,0,30
+padrões largos 60%,1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,revisão,,,,,aprovada,aprovada,revisão,0,25
+nova realização do ruído,1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,aprovada,,,,,aprovada,aprovada,aprovada,0,27
+Dsr,1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,reprovada,,,,,revisão,reprovada,reprovada,0,23
+Dsr-baseline,1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,aprovada,,,,,aprovada,aprovada,aprovada,0,27
+Dsr-gpbo11,1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,aprovada,,,,,aprovada,aprovada,aprovada,0,29
+vizinho real (mesma série),1.000000-P4P105S300I00011 Gated 70.0A-12662-1-031,inconclusivo,revisão,,,,,revisão,aprovada,aprovada,0,31
+"brilho +0,05",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,13,23
+"ruído × 1,15",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,13,23
+"ruído × 1,3",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,13,23
+"ruído × 1,5",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,revisão,reprovada,aprovada,aprovada,aprovada,revisão,revisão,reprovada,aprovada,13,16
+"ruído × 0,8",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,13,23
+"ruído × 0,6",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,13,23
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,13,23
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,13,23
+"imagem borrada 0,5 px",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,13,21
+"imagem borrada 0,8 px",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,13,23
+padrões largos 30%,1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,13,23
+padrões largos 60%,1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,13,23
+nova realização do ruído,1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,13,23
+Dsr,1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,13,20
+Dsr-baseline,1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,13,20
+Dsr-gpbo11,1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,aprovada,13,22
+vizinho real (mesma série),1.000000-P4P105S300I00013 Gated 90.0A-34039-1-045,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,13,13
+"brilho +0,05",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,13
+"ruído × 1,15",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,15,12
+"ruído × 1,3",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,15,12
+"ruído × 1,5",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,revisão,reprovada,aprovada,15,12
+"ruído × 0,8",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,13
+"ruído × 0,6",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,revisão,reprovada,aprovada,aprovada,aprovada,revisão,revisão,reprovada,aprovada,15,13
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,12
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,15,8
+"imagem borrada 0,5 px",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,15,12
+"imagem borrada 0,8 px",1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,15,12
+padrões largos 30%,1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,10
+padrões largos 60%,1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,12
+nova realização do ruído,1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,15,12
+Dsr,1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,revisão,revisão,aprovada,revisão,revisão,aprovada,revisão,revisão,revisão,15,4
+Dsr-baseline,1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,15,8
+Dsr-gpbo11,1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,10
+vizinho real (mesma série),1.000000-P4P105S300I00013 Gated 90.0A-34039-1-060,revisão,revisão,aprovada,revisão,aprovada,aprovada,aprovada,revisão,aprovada,15,8
+"brilho +0,05",1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,9,44
+"ruído × 1,15",1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,revisão,revisão,aprovada,aprovada,aprovada,revisão,aprovada,revisão,aprovada,9,44
+"ruído × 1,3",1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,aprovada,reprovada,aprovada,9,43
+"ruído × 1,5",1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,reprovada,reprovada,aprovada,revisão,aprovada,reprovada,revisão,reprovada,aprovada,9,42
+"ruído × 0,8",1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,9,44
+"ruído × 0,6",1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,reprovada,revisão,aprovada,aprovada,aprovada,reprovada,revisão,revisão,aprovada,9,43
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,aprovada,reprovada,aprovada,9,43
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,aprovada,reprovada,aprovada,9,40
+"imagem borrada 0,5 px",1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,aprovada,reprovada,aprovada,9,39
+"imagem borrada 0,8 px",1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,9,43
+padrões largos 30%,1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,9,37
+padrões largos 60%,1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,9,27
+nova realização do ruído,1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,9,37
+Dsr,1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,reprovada,reprovada,revisão,revisão,revisão,reprovada,revisão,reprovada,revisão,9,22
+Dsr-baseline,1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,aprovada,aprovada,9,30
+Dsr-gpbo11,1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,aprovada,aprovada,9,37
+vizinho real (mesma série),1.000000-P4P117S300I00005 Gated 20.0A-79282-1-36,reprovada,aprovada,reprovada,reprovada,reprovada,reprovada,aprovada,aprovada,aprovada,9,22
+"brilho +0,05",1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,21,19
+"ruído × 1,15",1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,21,17
+"ruído × 1,3",1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,revisão,revisão,aprovada,aprovada,aprovada,revisão,aprovada,revisão,aprovada,21,18
+"ruído × 1,5",1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,revisão,reprovada,aprovada,21,19
+"ruído × 0,8",1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,21,18
+"ruído × 0,6",1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,21,18
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,21,19
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,revisão,21,14
+"imagem borrada 0,5 px",1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,21,18
+"imagem borrada 0,8 px",1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,21,19
+padrões largos 30%,1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,21,16
+padrões largos 60%,1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,21,16
+nova realização do ruído,1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,revisão,revisão,aprovada,aprovada,aprovada,revisão,aprovada,revisão,aprovada,21,17
+Dsr,1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,revisão,reprovada,aprovada,revisão,revisão,revisão,revisão,reprovada,reprovada,21,13
+Dsr-baseline,1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,21,17
+Dsr-gpbo11,1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,21,15
+vizinho real (mesma série),1.000000-P4P117S300I00006 Gated 30.0A-98754-1-53,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,21,14
+"brilho +0,05",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,48
+"ruído × 1,15",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,7,46
+"ruído × 1,3",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,7,44
+"ruído × 1,5",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,revisão,reprovada,aprovada,7,48
+"ruído × 0,8",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,48
+"ruído × 0,6",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,revisão,aprovada,7,48
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,7,47
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,revisão,7,48
+"imagem borrada 0,5 px",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,7,48
+"imagem borrada 0,8 px",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,7,47
+padrões largos 30%,1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,45
+padrões largos 60%,1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,7,41
+nova realização do ruído,1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,48
+Dsr,1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,revisão,reprovada,revisão,aprovada,aprovada,aprovada,aprovada,reprovada,revisão,7,37
+Dsr-baseline,1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,40
+Dsr-gpbo11,1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,7,40
+vizinho real (mesma série),1.000000-P4P117S300I00008 Gated 50.0A-92363-1-27,reprovada,aprovada,aprovada,reprovada,revisão,aprovada,aprovada,aprovada,aprovada,7,22
+"brilho +0,05",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,5,49
+"ruído × 1,15",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,5,49
+"ruído × 1,3",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,5,49
+"ruído × 1,5",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,revisão,reprovada,aprovada,5,49
+"ruído × 0,8",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,5,49
+"ruído × 0,6",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,aprovada,aprovada,5,49
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,5,48
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,aprovada,reprovada,revisão,5,36
+"imagem borrada 0,5 px",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,5,49
+"imagem borrada 0,8 px",1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,5,48
+padrões largos 30%,1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,5,48
+padrões largos 60%,1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,5,36
+nova realização do ruído,1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,5,49
+Dsr,1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,revisão,revisão,aprovada,revisão,revisão,aprovada,aprovada,revisão,revisão,5,27
+Dsr-baseline,1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,5,49
+Dsr-gpbo11,1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,5,43
+vizinho real (mesma série),1.000000-P4P117S300I00008 Gated 50.0A-92363-1-59,reprovada,aprovada,reprovada,revisão,reprovada,revisão,aprovada,aprovada,aprovada,5,49
+"brilho +0,05",1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,50
+"ruído × 1,15",1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,7,50
+"ruído × 1,3",1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,7,50
+"ruído × 1,5",1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,revisão,reprovada,aprovada,7,49
+"ruído × 0,8",1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,50
+"ruído × 0,6",1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,revisão,aprovada,7,50
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,7,50
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,7,49
+"imagem borrada 0,5 px",1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,7,49
+"imagem borrada 0,8 px",1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,7,49
+padrões largos 30%,1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,50
+padrões largos 60%,1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,50
+nova realização do ruído,1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,reprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,aprovada,aprovada,7,49
+Dsr,1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,revisão,aprovada,aprovada,revisão,revisão,aprovada,aprovada,aprovada,aprovada,7,37
+Dsr-baseline,1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,7,49
+Dsr-gpbo11,1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,7,49
+vizinho real (mesma série),1.000000-P4P117S301I00006 Gated 30.0A-04191-1-044,reprovada,revisão,revisão,reprovada,reprovada,revisão,revisão,aprovada,aprovada,7,50
+"brilho +0,05",1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,36
+"ruído × 1,15",1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,15,34
+"ruído × 1,3",1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,aprovada,reprovada,aprovada,15,36
+"ruído × 1,5",1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,revisão,reprovada,aprovada,15,33
+"ruído × 0,8",1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,36
+"ruído × 0,6",1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,revisão,aprovada,15,36
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,35
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,15,31
+"imagem borrada 0,5 px",1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,15,34
+"imagem borrada 0,8 px",1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,15,35
+padrões largos 30%,1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,33
+padrões largos 60%,1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,15,24
+nova realização do ruído,1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,15,32
+Dsr,1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,revisão,15,20
+Dsr-baseline,1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,revisão,revisão,aprovada,aprovada,aprovada,revisão,aprovada,revisão,aprovada,15,28
+Dsr-gpbo11,1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,29
+vizinho real (mesma série),1.000000-P4P117S301I00008 Gated 50.0A-70687-1-062,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,36
+"brilho +0,05",1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,17
+"ruído × 1,15",1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,15,15
+"ruído × 1,3",1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,15,15
+"ruído × 1,5",1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,revisão,reprovada,aprovada,15,17
+"ruído × 0,8",1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,17
+"ruído × 0,6",1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,15,17
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,15
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,revisão,15,14
+"imagem borrada 0,5 px",1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,15,15
+"imagem borrada 0,8 px",1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,15,17
+padrões largos 30%,1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,13
+padrões largos 60%,1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,15,13
+nova realização do ruído,1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,15,15
+Dsr,1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,15,14
+Dsr-baseline,1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,revisão,15,13
+Dsr-gpbo11,1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,15,17
+vizinho real (mesma série),1.000000-P4P117S301I00010 Gated 70.0A-84091-1-072,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,17
+"brilho +0,05",1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,20,35
+"ruído × 1,15",1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,20,34
+"ruído × 1,3",1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,20,34
+"ruído × 1,5",1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,revisão,reprovada,aprovada,aprovada,aprovada,revisão,revisão,reprovada,aprovada,20,34
+"ruído × 0,8",1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,20,33
+"ruído × 0,6",1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,20,33
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,20,34
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,20,34
+"imagem borrada 0,5 px",1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,20,34
+"imagem borrada 0,8 px",1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,revisão,reprovada,aprovada,aprovada,aprovada,revisão,reprovada,reprovada,revisão,20,32
+padrões largos 30%,1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,20,34
+padrões largos 60%,1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,20,33
+nova realização do ruído,1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,20,32
+Dsr,1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,20,21
+Dsr-baseline,1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,revisão,reprovada,aprovada,aprovada,aprovada,revisão,revisão,reprovada,revisão,20,28
+Dsr-gpbo11,1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,reprovada,reprovada,aprovada,revisão,aprovada,reprovada,reprovada,reprovada,revisão,20,33
+vizinho real (mesma série),1.000000-P4P117S302I00003 Gated 0.0A-54642-1-054,revisão,aprovada,aprovada,revisão,revisão,aprovada,aprovada,aprovada,aprovada,20,18
+"brilho +0,05",1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,11,51
+"ruído × 1,15",1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,11,51
+"ruído × 1,3",1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,11,51
+"ruído × 1,5",1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,11,51
+"ruído × 0,8",1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,11,51
+"ruído × 0,6",1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,11,51
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,11,46
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,11,47
+"imagem borrada 0,5 px",1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,11,49
+"imagem borrada 0,8 px",1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,reprovada,reprovada,revisão,11,45
+padrões largos 30%,1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,11,51
+padrões largos 60%,1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,11,51
+nova realização do ruído,1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,11,51
+Dsr,1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,11,29
+Dsr-baseline,1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,11,45
+Dsr-gpbo11,1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,11,49
+vizinho real (mesma série),1.000000-P4P117S302I00006 Gated 30.0A-18623-1-036,revisão,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,11,51
+"brilho +0,05",1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,36
+"ruído × 1,15",1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,15,36
+"ruído × 1,3",1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,36
+"ruído × 1,5",1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,revisão,reprovada,aprovada,aprovada,aprovada,revisão,revisão,reprovada,aprovada,15,36
+"ruído × 0,8",1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,36
+"ruído × 0,6",1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,15,36
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,36
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,36
+"imagem borrada 0,5 px",1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,35
+"imagem borrada 0,8 px",1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,reprovada,reprovada,revisão,15,36
+padrões largos 30%,1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,36
+padrões largos 60%,1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,33
+nova realização do ruído,1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,36
+Dsr,1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,aprovada,15,23
+Dsr-baseline,1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,15,32
+Dsr-gpbo11,1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,15,32
+vizinho real (mesma série),1.000000-P4P117S302I00009 Gated 60.0A-40067-1-047,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,18
+"brilho +0,05",1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,52
+"ruído × 1,15",1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,7,50
+"ruído × 1,3",1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,7,52
+"ruído × 1,5",1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,revisão,reprovada,aprovada,aprovada,aprovada,revisão,revisão,reprovada,aprovada,7,51
+"ruído × 0,8",1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,52
+"ruído × 0,6",1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,aprovada,7,52
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,7,52
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,7,51
+"imagem borrada 0,5 px",1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,7,44
+"imagem borrada 0,8 px",1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,7,46
+padrões largos 30%,1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,49
+padrões largos 60%,1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,7,48
+nova realização do ruído,1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,50
+Dsr,1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,revisão,7,24
+Dsr-baseline,1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,7,46
+Dsr-gpbo11,1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,aprovada,aprovada,7,50
+vizinho real (mesma série),1.000000-P4P117S302I00010 Gated 70.0A-60710-1-070,revisão,reprovada,aprovada,revisão,revisão,aprovada,revisão,reprovada,reprovada,7,52
+"brilho +0,05",1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,34
+"ruído × 1,15",1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,19,34
+"ruído × 1,3",1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,34
+"ruído × 1,5",1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,revisão,reprovada,aprovada,19,34
+"ruído × 0,8",1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,34
+"ruído × 0,6",1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,aprovada,19,34
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,19,34
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,32
+"imagem borrada 0,5 px",1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,34
+"imagem borrada 0,8 px",1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,19,34
+padrões largos 30%,1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,34
+padrões largos 60%,1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,19,27
+nova realização do ruído,1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,19,34
+Dsr,1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,19,23
+Dsr-baseline,1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,19,29
+Dsr-gpbo11,1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,revisão,revisão,aprovada,aprovada,aprovada,revisão,aprovada,revisão,aprovada,19,27
+vizinho real (mesma série),1.000000-P4P117S303I00003 Gated 0.0A-45715-1-051,reprovada,reprovada,reprovada,reprovada,reprovada,aprovada,reprovada,revisão,aprovada,19,34
+"brilho +0,05",1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,41
+"ruído × 1,15",1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,revisão,revisão,aprovada,aprovada,aprovada,revisão,aprovada,revisão,aprovada,7,41
+"ruído × 1,3",1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,aprovada,reprovada,aprovada,7,41
+"ruído × 1,5",1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,reprovada,reprovada,aprovada,revisão,aprovada,reprovada,revisão,reprovada,aprovada,7,41
+"ruído × 0,8",1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,7,41
+"ruído × 0,6",1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,reprovada,revisão,aprovada,aprovada,aprovada,reprovada,revisão,revisão,aprovada,7,41
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,aprovada,reprovada,aprovada,7,41
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,aprovada,reprovada,revisão,7,39
+"imagem borrada 0,5 px",1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,aprovada,reprovada,aprovada,7,41
+"imagem borrada 0,8 px",1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,7,41
+padrões largos 30%,1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,37
+padrões largos 60%,1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,7,34
+nova realização do ruído,1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,7,41
+Dsr,1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,revisão,reprovada,revisão,revisão,revisão,revisão,aprovada,reprovada,revisão,7,25
+Dsr-baseline,1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,37
+Dsr-gpbo11,1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,7,37
+vizinho real (mesma série),1.000000-P4P117S303I00005 Gated 20.0A-54841-1-033,reprovada,reprovada,revisão,reprovada,reprovada,reprovada,reprovada,revisão,aprovada,7,41
+"brilho +0,05",1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,25
+"ruído × 1,15",1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,19,25
+"ruído × 1,3",1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,25
+"ruído × 1,5",1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,revisão,reprovada,aprovada,19,22
+"ruído × 0,8",1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,25
+"ruído × 0,6",1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,revisão,aprovada,19,25
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,24
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,24
+"imagem borrada 0,5 px",1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,23
+"imagem borrada 0,8 px",1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,19,25
+padrões largos 30%,1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,20
+padrões largos 60%,1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,19,18
+nova realização do ruído,1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,19,23
+Dsr,1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,revisão,reprovada,aprovada,revisão,revisão,revisão,revisão,reprovada,reprovada,19,14
+Dsr-baseline,1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,aprovada,aprovada,19,20
+Dsr-gpbo11,1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,aprovada,aprovada,19,21
+vizinho real (mesma série),1.000000-P4P117S304I00007 Gated 40.0A-06258-1-58,reprovada,aprovada,aprovada,reprovada,reprovada,revisão,aprovada,aprovada,aprovada,19,25
+"brilho +0,05",1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,17,40
+"ruído × 1,15",1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,17,40
+"ruído × 1,3",1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,17,38
+"ruído × 1,5",1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,revisão,reprovada,aprovada,17,38
+"ruído × 0,8",1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,17,38
+"ruído × 0,6",1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,aprovada,17,38
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,17,40
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,17,36
+"imagem borrada 0,5 px",1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,17,39
+"imagem borrada 0,8 px",1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,17,40
+padrões largos 30%,1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,17,35
+padrões largos 60%,1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,17,33
+nova realização do ruído,1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,17,40
+Dsr,1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,revisão,reprovada,aprovada,aprovada,revisão,aprovada,aprovada,reprovada,revisão,17,23
+Dsr-baseline,1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,17,34
+Dsr-gpbo11,1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,17,33
+vizinho real (mesma série),1.000000-P4P117S304I00011 Gated 80.0A-89961-1-46,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,17,40
+"brilho +0,05",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,18,45
+"ruído × 1,15",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,18,37
+"ruído × 1,3",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,18,37
+"ruído × 1,5",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,revisão,reprovada,aprovada,18,42
+"ruído × 0,8",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,18,45
+"ruído × 0,6",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,aprovada,18,45
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,18,44
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,18,38
+"imagem borrada 0,5 px",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,18,39
+"imagem borrada 0,8 px",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,18,41
+padrões largos 30%,1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,18,44
+padrões largos 60%,1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,18,42
+nova realização do ruído,1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,18,42
+Dsr,1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,revisão,reprovada,revisão,aprovada,aprovada,aprovada,aprovada,reprovada,revisão,18,29
+Dsr-baseline,1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,18,39
+Dsr-gpbo11,1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,18,38
+vizinho real (mesma série),1.000000-P4P117S305I00003 Gated 0.0A-96421-1-46,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,18,32
+"brilho +0,05",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,33
+"ruído × 1,15",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,19,33
+"ruído × 1,3",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,33
+"ruído × 1,5",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,revisão,reprovada,aprovada,19,33
+"ruído × 0,8",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,33
+"ruído × 0,6",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,revisão,aprovada,19,31
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,32
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,30
+"imagem borrada 0,5 px",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,31
+"imagem borrada 0,8 px",1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,19,33
+padrões largos 30%,1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,30
+padrões largos 60%,1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,19,26
+nova realização do ruído,1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,19,31
+Dsr,1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,revisão,reprovada,aprovada,revisão,revisão,revisão,aprovada,reprovada,revisão,19,18
+Dsr-baseline,1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,aprovada,aprovada,19,29
+Dsr-gpbo11,1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,19,32
+vizinho real (mesma série),1.000000-P4P117S305I00003 Gated 0.0A-96421-1-58,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,17
+"brilho +0,05",1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,14
+"ruído × 1,15",1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,19,14
+"ruído × 1,3",1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,14
+"ruído × 1,5",1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,aprovada,reprovada,aprovada,19,14
+"ruído × 0,8",1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,14
+"ruído × 0,6",1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,aprovada,aprovada,19,14
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,14
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,revisão,19,13
+"imagem borrada 0,5 px",1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,14
+"imagem borrada 0,8 px",1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,19,14
+padrões largos 30%,1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,14
+padrões largos 60%,1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,19,14
+nova realização do ruído,1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,19,14
+Dsr,1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,aprovada,reprovada,19,13
+Dsr-baseline,1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,revisão,reprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,revisão,19,14
+Dsr-gpbo11,1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,aprovada,19,14
+vizinho real (mesma série),1.000000-P4P117S305I00004 Gated 10.0A-28414-1-65,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,19,14
+"brilho +0,05",1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,49
+"ruído × 1,15",1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,15,48
+"ruído × 1,3",1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,15,48
+"ruído × 1,5",1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,revisão,reprovada,aprovada,aprovada,aprovada,revisão,revisão,reprovada,aprovada,15,48
+"ruído × 0,8",1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,48
+"ruído × 0,6",1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,aprovada,15,48
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,48
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,47
+"imagem borrada 0,5 px",1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,15,44
+"imagem borrada 0,8 px",1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,15,44
+padrões largos 30%,1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,46
+padrões largos 60%,1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,41
+nova realização do ruído,1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,15,44
+Dsr,1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,revisão,reprovada,aprovada,aprovada,revisão,aprovada,aprovada,reprovada,revisão,15,31
+Dsr-baseline,1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,37
+Dsr-gpbo11,1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,15,45
+vizinho real (mesma série),1.000000-P4P117S305I00005 Gated 20.0A-05991-1-43,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,15,32
+"brilho +0,05",1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,30
+"ruído × 1,15",1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,revisão,revisão,aprovada,aprovada,aprovada,revisão,aprovada,revisão,aprovada,19,30
+"ruído × 1,3",1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,aprovada,reprovada,aprovada,19,29
+"ruído × 1,5",1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,revisão,reprovada,aprovada,19,30
+"ruído × 0,8",1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,30
+"ruído × 0,6",1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,revisão,aprovada,19,29
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,28
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,reprovada,reprovada,aprovada,aprovada,aprovada,reprovada,aprovada,reprovada,aprovada,19,29
+"imagem borrada 0,5 px",1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,19,30
+"imagem borrada 0,8 px",1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,19,29
+padrões largos 30%,1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,30
+padrões largos 60%,1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,19,23
+nova realização do ruído,1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,reprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,aprovada,aprovada,19,30
+Dsr,1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,revisão,revisão,aprovada,revisão,revisão,revisão,revisão,revisão,revisão,19,21
+Dsr-baseline,1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,aprovada,revisão,19,29
+Dsr-gpbo11,1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,aprovada,19,22
+vizinho real (mesma série),1.000000-P4P117S305I00008 Gated 50.0A-65210-1-54,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,19,23
+"brilho +0,05",1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,38
+"ruído × 1,15",1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,16,37
+"ruído × 1,3",1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,16,37
+"ruído × 1,5",1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,revisão,reprovada,aprovada,aprovada,aprovada,revisão,revisão,reprovada,aprovada,16,38
+"ruído × 0,8",1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,37
+"ruído × 0,6",1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,aprovada,16,36
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,16,38
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,16,34
+"imagem borrada 0,5 px",1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,16,35
+"imagem borrada 0,8 px",1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,16,35
+padrões largos 30%,1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,36
+padrões largos 60%,1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,16,35
+nova realização do ruído,1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,aprovada,16,35
+Dsr,1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,revisão,reprovada,revisão,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,16,19
+Dsr-baseline,1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,35
+Dsr-gpbo11,1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,33
+vizinho real (mesma série),1.000000-P4P117S305I00009 Gated 60.0A-75309-1-49,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,31
+"brilho +0,05",1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,14,22
+"ruído × 1,15",1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,14,22
+"ruído × 1,3",1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,revisão,revisão,aprovada,aprovada,aprovada,revisão,aprovada,revisão,aprovada,14,22
+"ruído × 1,5",1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,reprovada,revisão,aprovada,aprovada,aprovada,reprovada,revisão,revisão,aprovada,14,22
+"ruído × 0,8",1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,14,22
+"ruído × 0,6",1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,revisão,aprovada,14,22
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,14,21
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,14,21
+"imagem borrada 0,5 px",1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,revisão,reprovada,aprovada,aprovada,aprovada,revisão,aprovada,reprovada,aprovada,14,22
+"imagem borrada 0,8 px",1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,reprovada,reprovada,aprovada,revisão,revisão,reprovada,revisão,reprovada,revisão,14,22
+padrões largos 30%,1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,14,16
+padrões largos 60%,1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,14,22
+nova realização do ruído,1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,14,22
+Dsr,1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,revisão,reprovada,aprovada,aprovada,revisão,revisão,revisão,reprovada,revisão,14,12
+Dsr-baseline,1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,aprovada,revisão,14,22
+Dsr-gpbo11,1.000000-P4P117S306I00008 Gated 50.0A-77346-1-53,revisão,revisão,aprovada,aprovada,aprovada,revisão,revisão,revisão,aprovada,14,16
+"brilho +0,05",1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,8,21
+"ruído × 1,15",1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,8,21
+"ruído × 1,3",1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,8,21
+"ruído × 1,5",1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,revisão,8,21
+"ruído × 0,8",1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,8,21
+"ruído × 0,6",1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,aprovada,8,21
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,8,21
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,revisão,8,21
+"imagem borrada 0,5 px",1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,revisão,reprovada,aprovada,aprovada,aprovada,revisão,revisão,reprovada,aprovada,8,20
+"imagem borrada 0,8 px",1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,8,18
+padrões largos 30%,1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,reprovada,reprovada,revisão,8,21
+padrões largos 60%,1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,reprovada,revisão,revisão,8,21
+nova realização do ruído,1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,8,20
+Dsr,1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,revisão,8,19
+Dsr-baseline,1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,aprovada,8,21
+Dsr-gpbo11,1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,aprovada,8,20
+vizinho real (mesma série),1.000000-P4P117S308I00005 Gated 20.0A-76239-1-044,reprovada,reprovada,aprovada,reprovada,reprovada,aprovada,reprovada,aprovada,aprovada,8,21
+"brilho +0,05",1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,23
+"ruído × 1,15",1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,22
+"ruído × 1,3",1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,16,23
+"ruído × 1,5",1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,revisão,reprovada,aprovada,16,23
+"ruído × 0,8",1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,23
+"ruído × 0,6",1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,aprovada,16,23
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,aprovada,reprovada,aprovada,aprovada,aprovada,aprovada,aprovada,reprovada,aprovada,16,22
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,revisão,reprovada,aprovada,aprovada,aprovada,revisão,revisão,reprovada,reprovada,16,23
+"imagem borrada 0,5 px",1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,revisão,reprovada,aprovada,aprovada,aprovada,revisão,revisão,reprovada,aprovada,16,23
+"imagem borrada 0,8 px",1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,reprovada,reprovada,aprovada,revisão,revisão,reprovada,reprovada,reprovada,revisão,16,22
+padrões largos 30%,1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,revisão,16,23
+padrões largos 60%,1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,aprovada,revisão,16,23
+nova realização do ruído,1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,aprovada,16,23
+Dsr,1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,revisão,reprovada,aprovada,revisão,revisão,revisão,reprovada,reprovada,reprovada,16,21
+Dsr-baseline,1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,revisão,reprovada,aprovada,aprovada,aprovada,revisão,reprovada,revisão,aprovada,16,22
+Dsr-gpbo11,1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,aprovada,revisão,aprovada,aprovada,aprovada,aprovada,revisão,revisão,aprovada,16,21
+vizinho real (mesma série),1.000000-P4P117S308I00007 Gated 40.0A-32548-1-065,revisão,revisão,aprovada,revisão,revisão,revisão,revisão,aprovada,aprovada,16,21
+"brilho +0,05",1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,aprovada,,,,,aprovada,aprovada,aprovada,0,29
+"ruído × 1,15",1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,aprovada,,,,,aprovada,aprovada,aprovada,0,29
+"ruído × 1,3",1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,revisão,,,,,aprovada,revisão,aprovada,0,29
+"ruído × 1,5",1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,reprovada,,,,,aprovada,reprovada,aprovada,0,29
+"ruído × 0,8",1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,aprovada,,,,,aprovada,aprovada,aprovada,0,29
+"ruído × 0,6",1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,revisão,,,,,revisão,revisão,aprovada,0,27
+"grão grosso leve (resíduo borrado 0,6 px)",1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,reprovada,,,,,aprovada,reprovada,aprovada,0,29
+"grão grosso forte (resíduo borrado 1,0 px)",1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,reprovada,,,,,aprovada,reprovada,revisão,0,29
+"imagem borrada 0,5 px",1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,reprovada,,,,,reprovada,reprovada,aprovada,0,29
+"imagem borrada 0,8 px",1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,reprovada,,,,,reprovada,aprovada,aprovada,0,29
+padrões largos 30%,1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,aprovada,,,,,aprovada,aprovada,aprovada,0,28
+padrões largos 60%,1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,revisão,,,,,aprovada,aprovada,revisão,0,23
+nova realização do ruído,1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,aprovada,,,,,aprovada,aprovada,aprovada,0,26
+Dsr,1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,reprovada,,,,,aprovada,reprovada,aprovada,0,14
+Dsr-baseline,1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,reprovada,,,,,reprovada,reprovada,reprovada,0,29
+Dsr-gpbo11,1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,reprovada,,,,,reprovada,reprovada,reprovada,0,29
+vizinho real (mesma série),1.000000-P4P117S308I00009 Gated 60.0A-55977-1-039,inconclusivo,reprovada,,,,,reprovada,aprovada,aprovada,0,29

@@ -19,6 +19,12 @@
       "median_real": 0.24218472197678756,
       "n_neighbour_pairs": 35
     },
+    "high_band": {
+      "reais": 0.035840597340435154,
+      "vizinhos": 0.037219316414654924,
+      "median_real": 0.34866151515975197,
+      "n_neighbour_pairs": 35
+    },
     "low_band": {
       "reais": 0.8917324721930271,
       "vizinhos": 0.6679195215846634,
@@ -26,6 +32,7 @@
       "n_neighbour_pairs": 35
     }
   },
+  "air_fallback_sigma": 0.05560131890669282,
   "neighbour_pairs": [
     [
       "1.000000-P4P105S300I00004 Gated 0.0A-69532-1-059",

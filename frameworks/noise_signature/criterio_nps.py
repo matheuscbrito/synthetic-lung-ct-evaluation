@@ -28,9 +28,9 @@ A validação das duas está em `experimentos/validar_criterio_nps.py`
 cega (só veria o ruído mudar mais de 2,5×, porque as CTs reais têm doses
 diferentes); fica a `vizinhos`.
 
-Ao lado do NPS fica o teste de **manchas no ar** do `noise_evaluator` (o ar fora do
-corpo é liso na real; mancha ali foi inventada pelo gerador). O veredito de ruído é
-a pior das quatro leituras.
+O veredito de ruído é a pior das quatro leituras do NPS: só conta o que se mede dentro
+da região homogênea de tecido mole. O teste de **manchas no ar** do `noise_evaluator`
+continua medido como diagnóstico (colunas `nps_air_*`), mas não entra no veredito.
 """
 from __future__ import annotations
 
@@ -44,15 +44,16 @@ from .calibrate import neighbour_pairs
 from .regions import soft_region
 
 LAG = 44
-BAND, LOW = 0.125, 0.047
+BAND, LOW, FINE = 0.125, 0.047, 0.30
 TILE, TILE_COVER = 64, 0.15
 MIN_TILES = 3
 MIN_SHARED = 0.5          # interseção < 50% da região da real = anatomias diferentes: cada imagem na sua região
 BOOTSTRAPS, SEED = 300, 0
 RULER = "vizinhos"        # escolhido na validação (resultados/ruido_criterio_nps/resumo.md)
+REGION = "duas"           # "duas": tecido mole nas duas imagens (interseção); "original": só o da original (como a main)
 
-NPS_METRICS = {"quantity": "Quantidade de ruído", "grain": "Tamanho do grão", "low_band": "Padrões largos"}
-NOISE_READINGS = {**NPS_METRICS, "air": AIR_LABEL}
+NPS_METRICS = {"quantity": "Quantidade de ruído", "grain": "Tamanho do grão", "high_band": "Grão fino", "low_band": "Padrões largos"}
+NOISE_READINGS = NPS_METRICS          # as manchas no ar ficam só como diagnóstico
 METRIC_STATUSES = ("aprovada", "revisão", "reprovada")
 
 
@@ -95,12 +96,21 @@ def profile_metrics(num: np.ndarray, den: np.ndarray) -> dict:
     energy = float(np.sum(freqs[band] * prof[band]) * 2 * np.pi * step)
     return {"quantity": float(0.5 * np.log(max(energy, 1e-30))),          # log σ
             "grain": float(np.sum(freqs[band] * prof[band]) / prof[band].sum()),
+            # parcela da energia (f·NPS) acima de 0,30 ciclos/pixel dentro da faixa do ruído, como na main
+            "high_band": float(np.sum((freqs * np.maximum(prof, 0))[freqs >= FINE - 1e-9]) / max(np.sum((freqs * np.maximum(prof, 0))[band]), 1e-30)),
             "low_band": float(np.log(max(prof[low].sum(), 1e-30) / prof[band].sum()))}
 
 
-def pair_regions(original: np.ndarray, synthetic: np.ndarray, lung_mask: np.ndarray) -> tuple[np.ndarray, np.ndarray, bool]:
-    """Pixels de cada imagem: a interseção das duas regiões (mesmos pixels) ou, se as anatomias diferem, cada uma a sua."""
+def pair_regions(original: np.ndarray, synthetic: np.ndarray, lung_mask: np.ndarray, region: str | None = None) -> tuple[np.ndarray, np.ndarray, bool]:
+    """Pixels de cada imagem.
+
+    - `"duas"`: a interseção do tecido mole das duas imagens (mesmos pixels; nenhuma escolhe sozinha);
+      se as anatomias diferem (interseção < 50% da região da real), cada uma usa a sua;
+    - `"original"`: o tecido mole da original, aplicado nas duas (como o `noise_evaluator` da main).
+    """
     real = soft_region(original, lung_mask).host
+    if (region or REGION) == "original":
+        return real, real, True
     synth = soft_region(synthetic, lung_mask).host
     shared = real & synth
     if real.sum() and shared.sum() >= MIN_SHARED * real.sum():
@@ -161,9 +171,9 @@ def status_from_z(z: float) -> str:
 
 
 def evaluate_pair(original: np.ndarray, synthetic: np.ndarray, lung_mask: np.ndarray, reference: dict,
-                  ruler: str | None = None, bootstraps: int = BOOTSTRAPS) -> dict:
+                  ruler: str | None = None, bootstraps: int = BOOTSTRAPS, region: str | None = None) -> dict:
     """Mede um par e devolve as colunas `nps_*` (planas, para o CSV)."""
-    region_real, region_synth, shared = pair_regions(original, synthetic, lung_mask)
+    region_real, region_synth, shared = pair_regions(original, synthetic, lung_mask, region)
     real, synth = measure_image(original, region_real), measure_image(synthetic, region_synth)
     out: dict[str, object] = measure_air(original, synthetic, lung_mask, reference["air_fallback_sigma"])
     out.update({"nps_region": "mesmos pixels" if shared else "região de cada imagem",
@@ -196,6 +206,7 @@ def evaluate_pair(original: np.ndarray, synthetic: np.ndarray, lung_mask: np.nda
     out["nps_quantity_pct"] = float(100 * np.exp(out["nps_quantity_d"]))
     out["nps_grain_pct"] = float(100 * out["nps_grain_synthetic"] / out["nps_grain_real"])
     out["nps_low_band_pct"] = float(100 * np.exp(out["nps_low_band_d"]))
+    out["nps_high_band_pct"] = float(100 * out["nps_high_band_synthetic"] / max(out["nps_high_band_real"], 1e-30))
     out["nps_verdict"] = noise_verdict(out)
     return out
 
@@ -208,20 +219,13 @@ def _flag(row: dict, key: str) -> bool:
 
 def noise_statuses(row: dict) -> dict[str, str]:
     ok = _flag(row, "nps_available")
-    statuses = {label: row[f"nps_{key}_status"] if ok else "inconclusivo" for key, label in NPS_METRICS.items()}
-    statuses[AIR_LABEL] = row["nps_air_status"] if _flag(row, "nps_air_available") else "inconclusivo"
-    return statuses
+    return {label: row[f"nps_{key}_status"] if ok else "inconclusivo" for key, label in NPS_METRICS.items()}
 
 
 def noise_verdict(row: dict) -> str:
-    """A pior leitura decide; sem o NPS do tecido mole o corte não aprova (no máximo revisão)."""
-    statuses = noise_statuses(row)
-    found = [s for s in statuses.values() if s in METRIC_STATUSES]
-    if not found:
-        return "inconclusivo"
-    worst = max(found, key=METRIC_STATUSES.index)
-    nps_missing = not _flag(row, "nps_available")
-    return "revisão" if nps_missing and worst == "aprovada" else worst
+    """A pior das quatro leituras do NPS decide; sem tecido mole suficiente, inconclusivo."""
+    found = [s for s in noise_statuses(row).values() if s in METRIC_STATUSES]
+    return max(found, key=METRIC_STATUSES.index) if found else "inconclusivo"
 
 
 def pt(value: float, digits: int = 1, sign: bool = False) -> str:
@@ -229,6 +233,7 @@ def pt(value: float, digits: int = 1, sign: bool = False) -> str:
 
 
 PCT_TEXT = {"quantity": "do ruído da original", "grain": "da frequência média do grão da original (menos = grão mais grosso)",
+            "high_band": "da parcela de grão fino da original",
             "low_band": "da energia em padrões largos da original"}
 
 
