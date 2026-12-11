@@ -1,0 +1,189 @@
+{
+  "mean": {
+    "regua_coladas_4dlung": 0.025316672166710824,
+    "regua_coladas_rider": 0.016997203266595734,
+    "regua_entre_cts": 0.3144929263545354,
+    "reteste_2x_mediana": 0.04588165068381056,
+    "pares_reteste": 242,
+    "reteste_velha": {
+      "aprovada": 100.0,
+      "revisão": 0.0,
+      "reprovada": 0.0
+    },
+    "reteste_nova": {
+      "aprovada": 52.5,
+      "revisão": 17.8,
+      "reprovada": 29.8
+    }
+  },
+  "ll": {
+    "regua_coladas_4dlung": 0.00934187681120946,
+    "regua_coladas_rider": 0.00602368261113051,
+    "regua_entre_cts": 0.1147789585776095,
+    "reteste_2x_mediana": 0.017022687628582667,
+    "pares_reteste": 242,
+    "reteste_velha": {
+      "aprovada": 100.0,
+      "revisão": 0.0,
+      "reprovada": 0.0
+    },
+    "reteste_nova": {
+      "aprovada": 53.3,
+      "revisão": 19.0,
+      "reprovada": 27.7
+    }
+  },
+  "glcm_contrast": {
+    "regua_coladas_4dlung": 0.40075785203676073,
+    "regua_coladas_rider": 0.2674856304666031,
+    "regua_entre_cts": 1.6261131863674234,
+    "reteste_2x_mediana": 0.5569717837300256,
+    "pares_reteste": 242,
+    "reteste_velha": {
+      "aprovada": 100.0,
+      "revisão": 0.0,
+      "reprovada": 0.0
+    },
+    "reteste_nova": {
+      "aprovada": 67.4,
+      "revisão": 26.9,
+      "reprovada": 5.8
+    }
+  },
+  "glcm_energy": {
+    "regua_coladas_4dlung": 0.005165999442953248,
+    "regua_coladas_rider": 0.0064839648040417724,
+    "regua_entre_cts": 0.0410990666031851,
+    "reteste_2x_mediana": 0.016394044051912783,
+    "pares_reteste": 242,
+    "reteste_velha": {
+      "aprovada": 100.0,
+      "revisão": 0.0,
+      "reprovada": 0.0
+    },
+    "reteste_nova": {
+      "aprovada": 33.5,
+      "revisão": 24.4,
+      "reprovada": 42.1
+    }
+  },
+  "wavelet_fine": {
+    "regua_coladas_4dlung": 0.00020162797826989414,
+    "regua_coladas_rider": 0.0001417124748601436,
+    "regua_entre_cts": 0.00070073929227119,
+    "reteste_2x_mediana": 0.000277431537832941,
+    "pares_reteste": 242,
+    "reteste_velha": {
+      "aprovada": 100.0,
+      "revisão": 0.0,
+      "reprovada": 0.0
+    },
+    "reteste_nova": {
+      "aprovada": 67.4,
+      "revisão": 29.3,
+      "reprovada": 3.3
+    }
+  },
+  "wavelet_coarse": {
+    "regua_coladas_4dlung": 0.001563588978615648,
+    "regua_coladas_rider": 0.0013789797896253432,
+    "regua_entre_cts": 0.004954490879373455,
+    "reteste_2x_mediana": 0.0020842215282576163,
+    "pares_reteste": 242,
+    "reteste_velha": {
+      "aprovada": 100.0,
+      "revisão": 0.0,
+      "reprovada": 0.0
+    },
+    "reteste_nova": {
+      "aprovada": 66.5,
+      "revisão": 26.0,
+      "reprovada": 7.4
+    }
+  },
+  "wavelet_entropy": {
+    "regua_coladas_4dlung": 0.003513132632524396,
+    "regua_coladas_rider": 0.0034988824585659994,
+    "regua_entre_cts": 0.017062482166219972,
+    "reteste_2x_mediana": 0.0043962530459519256,
+    "pares_reteste": 242,
+    "reteste_velha": {
+      "aprovada": 99.6,
+      "revisão": 0.4,
+      "reprovada": 0.0
+    },
+    "reteste_nova": {
+      "aprovada": 66.1,
+      "revisão": 26.0,
+      "reprovada": 7.9
+    }
+  },
+  "nex": {
+    "regua_coladas_4dlung": 0.20663252686723632,
+    "regua_coladas_rider": 0.1569350436976194,
+    "regua_entre_cts": 0.2310007471980564,
+    "reteste_2x_mediana": 0.1772341237752302,
+    "pares_reteste": 220,
+    "reteste_velha": {
+      "aprovada": 93.2,
+      "revisão": 6.8,
+      "reprovada": 0.0
+    },
+    "reteste_nova": {
+      "aprovada": 89.1,
+      "revisão": 10.5,
+      "reprovada": 0.5
+    }
+  },
+  "nps_quantity": {
+    "regua_coladas_4dlung": 0.005173751940085888,
+    "regua_coladas_rider": 0.0030247411402193475,
+    "regua_entre_cts": 0.04019316527915553,
+    "reteste_2x_mediana": 0.004814124997808637,
+    "pares_reteste": 242,
+    "reteste_velha": {
+      "aprovada": 100.0,
+      "revisão": 0.0,
+      "reprovada": 0.0
+    },
+    "reteste_nova": {
+      "aprovada": 75.2,
+      "revisão": 16.1,
+      "reprovada": 8.7
+    }
+  },
+  "nps_grain": {
+    "regua_coladas_4dlung": 0.005469857799052957,
+    "regua_coladas_rider": 0.009302695300200697,
+    "regua_entre_cts": 0.013600615982059472,
+    "reteste_2x_mediana": 0.013745946879104798,
+    "pares_reteste": 242,
+    "reteste_velha": {
+      "aprovada": 68.2,
+      "revisão": 22.3,
+      "reprovada": 9.5
+    },
+    "reteste_nova": {
+      "aprovada": 41.7,
+      "revisão": 19.0,
+      "reprovada": 39.3
+    }
+  },
+  "nps_high_band": {
+    "regua_coladas_4dlung": 0.025109274235489254,
+    "regua_coladas_rider": 0.04067718255665714,
+    "regua_entre_cts": 0.03584059734043493,
+    "reteste_2x_mediana": 0.0640773243881737,
+    "pares_reteste": 242,
+    "reteste_velha": {
+      "aprovada": 52.9,
+      "revisão": 22.7,
+      "reprovada": 24.4
+    },
+    "reteste_nova": {
+      "aprovada": 43.4,
+      "revisão": 21.5,
+      "reprovada": 35.1
+    }
+  }
+}
