@@ -12,7 +12,6 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from frameworks.texture_evaluator.decision import (  # noqa: E402
-    add_noise,
     brightness_statuses,
     brightness_verdict,
     technique_statuses,
@@ -21,7 +20,6 @@ from frameworks.texture_evaluator.decision import (  # noqa: E402
 from frameworks.texture_evaluator.placar import json_value  # noqa: E402
 from frameworks.texture_evaluator.regional import PAIR_MIN_CORRELATION  # noqa: E402
 from frameworks.texture_evaluator.run_mvp import context_from_dict, evaluate_pair  # noqa: E402
-from frameworks.noise_signature.criterio_nps import evaluate_pair as evaluate_noise, noise_statuses, noise_verdict  # noqa: E402
 from wavelet.src.load_data import CasePaths  # noqa: E402
 from wavelet.src.validate_cases import RejectedCase, validate_case  # noqa: E402
 
@@ -57,11 +55,6 @@ def main() -> None:
         raise SystemExit(f"par inválido: {case.reason}")
 
     row = evaluate_pair(case.paths.case_id, case.original, case.synthetic, case.lung_mask, context)
-    noise_reference = history["calibration"].get("nps_reference", {})
-    if "method" not in noise_reference:
-        raise SystemExit("o histórico não tem a régua do NPS no tecido mole: recalcule as versões no painel ou no placar")
-    row.update(evaluate_noise(case.original, case.synthetic, case.lung_mask, noise_reference))
-    add_noise(row, noise_verdict(row), noise_statuses(row))
     row["pair_mode"] = "mesma anatomia"
     if float(row["pair_correlation"]) < PAIR_MIN_CORRELATION:
         row["pair_status"] = "suspeito"
@@ -90,8 +83,6 @@ def main() -> None:
             "brightness_by_technique": brightness_statuses(row),
             "texture": texture_status(row),
             "texture_by_technique": technique_statuses(row),
-            "noise": noise_verdict(row),
-            "noise_by_reading": noise_statuses(row),
         },
         "measurements": row,
     }

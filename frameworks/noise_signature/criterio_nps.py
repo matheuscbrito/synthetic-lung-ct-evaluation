@@ -1,4 +1,9 @@
-"""Critério de ruído do framework: NPS no tecido mole pela autocovariância com máscara.
+"""PROTÓTIPO (não ligado): critério de ruído com régua dos vizinhos, margem de erro e quatro leituras.
+
+O juiz ativo é o `frameworks/noise_evaluator`; a proposta e o passo a passo para levá-la até
+ele estão em `docs/ruido/proposta_criterio_nps.md`.
+
+NPS no tecido mole pela autocovariância com máscara.
 
 É o terceiro juiz do painel, ao lado de brilho e textura. Mede o NPS da real e da
 sintética **nos mesmos pixels** de tecido mole homogêneo (a interseção das regiões
@@ -36,8 +41,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from frameworks.noise_evaluator.integration import AIR_LABEL, measure_air, natural_noise_sigma
-from frameworks.noise_evaluator.integration import noise_reason as air_reason
+from frameworks.noise_evaluator.integration import measure_air, natural_noise_sigma
 
 from . import nps_mascara as nm
 from .calibrate import neighbour_pairs
@@ -54,6 +58,7 @@ REGION = "duas"           # "duas": tecido mole nas duas imagens (interseção);
 
 NPS_METRICS = {"quantity": "Quantidade de ruído", "grain": "Tamanho do grão", "high_band": "Grão fino", "low_band": "Padrões largos"}
 NOISE_READINGS = NPS_METRICS          # as manchas no ar ficam só como diagnóstico
+AIR_LABEL = "Manchas no ar"
 METRIC_STATUSES = ("aprovada", "revisão", "reprovada")
 
 
@@ -239,7 +244,10 @@ PCT_TEXT = {"quantity": "do ruído da original", "grain": "da frequência média
 
 def noise_reason(row: dict, key: str) -> str:
     if key == "air":
-        return air_reason(row, "air")
+        if not _flag(row, "nps_air_available"):
+            return f"{AIR_LABEL} (diagnóstico): sem ar livre suficiente para medir."
+        return (f"{AIR_LABEL} (diagnóstico, não decide): {pt(float(row['nps_air_synthetic']))}% do ar com desvio maior que 3× "
+                f"o ruído natural (original: {pt(float(row['nps_air_real']))}%).")
     label = NPS_METRICS[key]
     if not _flag(row, "nps_available"):
         return f"{label}: {row.get('nps_error') or 'tecido mole insuficiente para medir.'}"

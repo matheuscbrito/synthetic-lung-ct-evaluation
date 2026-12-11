@@ -9,6 +9,11 @@ Os dois têm o mesmo teste de manchas no ar, que fica fora desta comparação (s
 Os testes são os de `validar_criterio_nps.py`: cópia perfeita com outro ruído, brilho, vizinho real,
 defeitos conhecidos e as sintéticas Dsr, Dsr-baseline e Dsr-gpbo11.
 
+Atenção: o "antigo" aqui é o `noise_evaluator` da branch `ruido-experimental-matheus` antes do merge
+(NPS do pulmão). Depois do merge com a main, `frameworks.noise_evaluator.integration` é o juiz com máscara
+no tecido mole; para refazer a comparação com o NPS do pulmão, rode o script no commit 7176b00.
+A comparação com o juiz da main está em `resultados/ruido_criterio_nps/comparacao.md`.
+
 Uso: .venv/bin/python -W ignore -m frameworks.noise_signature.experimentos.comparar_criterios_ruido \\
          --old-history CAMINHO/historico_antigo.json --new-history outputs/placar/historico.json
 """

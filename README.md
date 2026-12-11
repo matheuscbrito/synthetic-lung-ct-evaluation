@@ -1,10 +1,9 @@
 # Avaliação de CT pulmonar sintética
 
-Framework para responder, corte a corte, se uma CT pulmonar sintética é parecida o bastante com a CT real que a originou. Para cada par **real × sintética** ele dá três respostas independentes:
+Framework para responder, corte a corte, se uma CT pulmonar sintética é parecida o bastante com a CT real que a originou. Para cada par **real × sintética** ele dá duas respostas independentes:
 
 - **O brilho está certo?** → aprovada, revisão manual ou rejeição direta.
 - **A textura está certa?** → aprovada, revisão ou reprovada.
-- **O ruído está certo?** → aprovada, revisão ou reprovada.
 
 Em cada resposta o painel mostra **qual técnica decidiu e por quê** (ex.: "GLCM reprovou: energia passou de ±2 IQR").
 
@@ -66,28 +65,32 @@ O veredito de textura é o da técnica mais severa. O NEx é pareado como as out
 - O Dgen erra nas duas frentes, como esperado para um gerador que cria um pulmão novo.
 - No Dgen, a Wavelet LL pegou 3 cortes claros demais que passavam pelo filtro da GLCM.
 
-### 5. Critério de ruído: NPS no tecido mole
-
-| leitura | o que mede | régua |
-|---|---|---|
-| **NPS · quantidade** | força do ruído (σ na faixa ≥ 0,125 ciclos/pixel) | Δ em IQR da diferença entre **cortes vizinhos da mesma série** real; 1 / 2 IQR |
-| **NPS · tamanho do grão** | frequência média do ruído na mesma faixa (menor = grão mais grosso) | idem |
-| **NPS · grão fino** | parcela da energia acima de 0,30 ciclos/pixel (pintinhas de 1 a 3 px) | idem |
-| **NPS · padrões largos** | energia em 0,047–0,125 ÷ energia ≥ 0,125 (mistura ruído largo e anatomia) | idem |
-
-- O NPS é medido no tecido mole homogêneo fora do pulmão, nos mesmos pixels da real e da sintética, pela autocovariância com máscara (blocos de 64 px, janela de lag L = 44). A região não precisa caber num quadrado. Código: [`frameworks/noise_signature/criterio_nps.py`](frameworks/noise_signature/criterio_nps.py).
-- Cada leitura só pesa se o IC 95% (bootstrap dos blocos) não inclui zero; a pior das quatro decide. Só conta o que se mede na região homogênea de tecido mole; as manchas no ar do `noise_evaluator` são medidas como diagnóstico, mas não entram no veredito.
-- A régua não é o IQR entre CTs reais, como no brilho e na textura. As CTs reais têm doses diferentes, e com aquela régua a quantidade de ruído só seria apontada acima de 2,5×. A validação está em [`resultados/ruido_criterio_nps/resumo.md`](resultados/ruido_criterio_nps/resumo.md): com as quatro leituras, cópia perfeita com outro ruído 62% aprovada e 3% reprovada; grão mais grosso, imagem borrada e ruído 12% maior ou 30% menor apontados em todos os cortes.
-- No `final_status`, ruído em revisão, reprovado ou não medido manda o corte para **revisar** (como a textura); rejeição direta continua vindo só do brilho. Com isso, no placar atual o gpbo-11-full passa de 30 para 5 cortes aprovados no veredito final (contagem atualizada em `resultados/ruido_criterio_nps/resumo.md`).
-
-## Avaliação de ruído por NPS (pulmão, `noise_evaluator`)
-
-> O veredito de ruído do painel não usa mais o NPS do pulmão (ver a seção 5); este módulo fica como ferramenta de análise e fornece o teste das manchas no ar.
+## Avaliação de ruído por NPS
 
 O módulo `frameworks/noise_evaluator/` mede o NPS local estimado das imagens reais e sintéticas, gera gráficos por corte, curvas agregadas, CSV, dados brutos em NPZ e um perfil de referência reutilizável. Ele mantém separadas duas leituras:
 
 - **NPS local estimado:** calculado em pequenas regiões pulmonares pouco estruturadas; pode conter anatomia fina residual porque não há aquisições repetidas.
 - **Espectro do erro:** calculado sobre `sintética − real` quando a anatomia é a mesma; mede em quais escalas o gerador alterou a imagem, não ruído puro.
+
+### NPS no placar e no workbench: tecido mole liso
+
+No veredito de ruído, o NPS não é medido no pulmão: lá, vasos e septos se somam ao ruído do aparelho. Como na literatura de NPS em imagem de paciente (ex.: Christianson et al., AJR 2015; Smith et al., JMI 2018 e 2021), a medida fica no tecido mole homogêneo. `frameworks/noise_evaluator/regions.py` separa cada corte em ar, mesa, pulmão, osso (acima de +250 HU), bordas e tecido mole liso:
+
+- **bordas:** gradiente acima de 20 HU/px na imagem suavizada com σ = 3 px (σ menor marcaria o próprio ruído, de ~30 HU), divisa gordura/músculo (−30 HU) e faixas de segurança junto à pele (6 px), ao pulmão (4 px) e ao osso (3 px);
+- **tecido mole liso:** o que sobra entre −200 e +200 HU.
+
+As imagens não estão em HU. A conversão foi estimada pelos picos do histograma das CTs reais (ar em −0,606 → −1000 HU; tecido mole em ~1,9 → +40 HU) e vale para este conjunto.
+
+O corpo ocupa só cerca de metade da imagem, e quadrados de 32 × 32 px não cabem no tecido mole de 13 dos 37 cortes. Por isso o NPS usa até 64 quadrados de **16 × 16 px** (`integration.NPS_CONFIG`), sempre os mesmos na real e na sintética. Com 16 px a curva tem 8 pontos: quantidade, tamanho do grão e grão fino seguem confiáveis, mas os padrões mais largos que o quadrado não são vistos, então a parcela de padrões largos saiu do veredito. O teste das manchas no ar continua igual.
+
+### Proposta em estudo: régua dos vizinhos, margem de erro e padrões largos
+
+O juiz de ruído ativo é o de `frameworks/noise_evaluator/` (NPS pela autocovariância com máscara no tecido mole, régua de IQR entre CTs reais). Uma validação com controles e defeitos conhecidos (`resultados/ruido_criterio_nps/`) mostrou dois pontos fracos:
+
+- **Régua entre CTs reais:** a leitura de quantidade nunca aponta nada, porque exames diferentes têm doses diferentes. Ela só reagiria a uma mudança acima de 2,5×.
+- **Sem margem de erro por corte:** 38% das cópias perfeitas (o mesmo corte com outro ruído) deixam de ser aprovadas.
+
+A proposta (régua pela variação dentro do mesmo exame, margem de erro por bootstrap dos blocos, leitura de padrões largos, região das duas imagens e ruído no veredito final) está **documentada, mas não ligada**. Motivos, números e o passo a passo para implementá-la no `noise_evaluator` estão em [`docs/ruido/proposta_criterio_nps.md`](docs/ruido/proposta_criterio_nps.md). O protótipo é `frameworks/noise_signature/criterio_nps.py`.
 
 Exemplo para um novo dataset no mesmo formato do Dsr:
 
@@ -113,7 +116,17 @@ python3 -m venv .venv
 
 Os dados ficam em `dados/` (não versionado), com um par por corte: `X.tiff` (real), `X_generate.tiff` (sintética) e `X_mask.tiff` (máscara pulmonar). Hoje há `dados/Dsr` e `dados/Dgen`; as máscaras ficam em `dados/Dgen`.
 
-### Painel (o jeito principal de usar)
+### Painel
+
+O painel principal é o **QC workbench**: uma API FastAPI (`workbench/api/`) e um front Vite/React (`workbench/web/`). Para subir os dois:
+
+```bash
+bash workbench/dev.sh
+```
+
+Abra http://localhost:5173. Instalação, testes e regras do workbench estão em [`workbench/README.md`](workbench/README.md). Ele mostra o histórico do Dsr (`outputs/placar`); o Dgen só aparece no painel legado abaixo.
+
+**Legado (Streamlit):** o painel antigo continua disponível até o pesquisador aceitar a paridade com o workbench.
 
 ```bash
 .venv/bin/streamlit run frameworks/texture_evaluator/ui_placar.py --server.port 8515 --theme.base light --theme.font monospace
