@@ -1,0 +1,5 @@
+{
+  "descricao": "Quem processou cada paciente do RIDER Lung CT. Cada um gera os seus e anexa um zip na mesma Release.",
+  "matheus": ["RIDER-1129164940", "RIDER-1344011628", "RIDER-1500037140", "RIDER-1760553574", "RIDER-1801720707"],
+  "amigo": ["RIDER-1225316081", "RIDER-1286684383", "RIDER-1332496276", "RIDER-1346917136", "RIDER-1532432635"]
+}
