@@ -6,7 +6,8 @@ se repetem entre pessoas, então para juntar basta descompactar todos os zips na
 
 ## Baixar e juntar
 
-Os zips ficam na Release [`rider-gpbo11`](../../releases/tag/rider-gpbo11).
+Os zips ficam na Release [`rider-gpbo11`](https://github.com/matheuscbrito/synthetic-lung-ct-evaluation/releases/tag/rider-gpbo11).
+Para anexar o seu zip: `gh release upload rider-gpbo11 rider_dsr_gpbo11_<nome>.zip` (precisa ser colaborador do repositório; se não for, mande o zip para o Matheus anexar).
 
 ```bash
 mkdir -p dados/rider_dsr_gpbo11
